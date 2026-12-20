@@ -28,3 +28,10 @@ Buy a domain (e.g. mpeseafricantreasures.com), then in Settings → Pages enter 
 
 ## How ordering works
 Customers add items to the cart and tap **Order on WhatsApp**. The order is written for them and opens in WhatsApp to your number. You confirm stock, delivery and payment with them there. There is no online card payment.
+
+## Paystack payments
+1. In your Paystack dashboard go to Settings → API Keys & Webhooks and copy your **Public key** (starts `pk_test_` for testing or `pk_live_` for real money).
+2. Paste it into `paystackKey` in `js/config.js`. Never paste your Secret key anywhere on this site.
+3. Keep `paystackCurrency` as `GHS` for Ghana. Prices on the site are shown in the `currency` symbol (GH₵).
+4. A "Pay now (card or mobile money)" button then appears at checkout. Test with a `pk_test_` key first.
+5. Each payment shows in your Paystack dashboard with the customer's name, phone, address and items. Check that the amount matches the order before you deliver.

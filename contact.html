@@ -59,11 +59,13 @@
   <div class="body" id="cartBody"></div>
   <div class="foot" id="cartFoot">
     <div class="sum"><span>Subtotal</span><strong id="sub"></strong></div>
-    <button class="btn wa block" id="checkoutBtn">Order on WhatsApp</button>
+    <button class="btn wa block" id="checkoutBtn">Checkout</button>
     <div class="co" id="co">
       <input class="inp" id="oName" placeholder="Your name" aria-label="Your name" autocomplete="name">
+      <input class="inp" id="oEmail" type="email" placeholder="Email (needed for card / mobile money)" aria-label="Email" autocomplete="email">
       <input class="inp" id="oPhone" placeholder="Phone (optional)" aria-label="Phone" autocomplete="tel">
       <textarea class="inp" id="oAddr" rows="2" placeholder="Delivery address (optional)" aria-label="Delivery address"></textarea>
+      <button class="btn block" id="payBtn" style="display:none">Pay now (card or mobile money)</button>
       <button class="btn wa block" id="placeBtn">Send order on WhatsApp</button>
       <div id="ordResult"></div>
     </div>

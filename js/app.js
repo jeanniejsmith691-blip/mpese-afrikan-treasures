@@ -137,6 +137,38 @@ if($("#closeCart")){
     if(l){window.open(l,"_blank","noopener");out.innerHTML=`<p class="small">WhatsApp should have opened with your order. If not, <a href="${esc(l)}" target="_blank" rel="noopener">tap here</a>.</p>`}
     else{out.innerHTML=`<p class="small warn">The shop's WhatsApp number isn't set up yet.</p>`}
   };
+
+  /* Paystack */
+  const payBtn=$("#payBtn");
+  if(C.paystackKey&&payBtn){
+    payBtn.style.display="";
+    const ps=document.createElement("script");ps.src="https://js.paystack.co/v1/inline.js";ps.async=true;document.head.appendChild(ps);
+    payBtn.onclick=()=>{
+      const out=$("#ordResult"),name=$("#oName").value.trim(),email=$("#oEmail").value.trim();
+      if(!name||!/^\S+@\S+\.\S+$/.test(email)){out.innerHTML=`<p class="small warn">Please add your name and a valid email to pay online.</p>`;return}
+      if(!window.PaystackPop){out.innerHTML=`<p class="small warn">Payment is still loading or is blocked. Please try again, or send the order on WhatsApp.</p>`;return}
+      const amount=Math.round(total()*100);if(amount<=0)return;
+      const items=Object.keys(cart).map(id=>`${cart[id]} x ${prod(id).name}`).join("; ");
+      const h=PaystackPop.setup({
+        key:C.paystackKey,email:email,amount:amount,currency:C.paystackCurrency||"GHS",
+        ref:"MPESE-"+Date.now(),
+        metadata:{custom_fields:[
+          {display_name:"Customer",variable_name:"customer",value:name},
+          {display_name:"Phone",variable_name:"phone",value:$("#oPhone").value},
+          {display_name:"Address",variable_name:"address",value:$("#oAddr").value},
+          {display_name:"Items",variable_name:"items",value:items}]},
+        callback:function(r){
+          const msg=orderText()+`\n\nPAID online with Paystack. Reference: ${r.reference}`;
+          cart={};save();renderCart();
+          const l=waLink(msg);
+          $("#cartBody").innerHTML=`<div class="empty"><h3 style="font-size:1.8rem;color:var(--ink)">Thank you!</h3><p>Your payment was received.<br>Reference: <b>${esc(r.reference)}</b></p>${l?`<p><a class="btn wa" href="${esc(l)}" target="_blank" rel="noopener">Send delivery details on WhatsApp</a></p>`:""}</div>`;
+          $("#cartFoot").style.display="none";
+        },
+        onClose:function(){out.innerHTML=`<p class="small">Payment window closed. Your cart is saved.</p>`}
+      });
+      h.openIframe();
+    };
+  }
   renderCart();
 }
 
