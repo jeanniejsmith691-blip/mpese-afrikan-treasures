@@ -1,0 +1,158 @@
+PRODUCT CODES. Name your photo after the code, e.g. j1.jpg, f12.jpg, a3.jpg
+(code | product | price)
+
+== JEWELLERY ==
+j1   | Beaded statement necklace | 58
+j2   | Brass cuff bracelet | 34
+j3   | Cowrie shell earrings | 26
+j4   | Waist beads set | 30
+j5   | Maasai beaded collar necklace | 72
+j6   | Zulu love bead bracelet | 18
+j7   | Recycled glass bead necklace | 44
+j8   | Bolga brass bangle | 28
+j9   | Krobo glass bead necklace | 64
+j10  | Adinkra brass pendant | 38
+j11  | Leather and bead wrap bracelet | 24
+j12  | Tuareg silver-tone cross pendant | 52
+j13  | Kente bead bracelet | 22
+j14  | Ebony wood bangle | 32
+j15  | Horn and bone earrings | 27
+j16  | Cowrie anklet | 20
+j17  | Hammered copper cuff | 36
+j18  | Maasai beaded hoop earrings | 29
+j19  | Seed bead choker | 25
+j20  | Brass hoop earrings | 23
+j21  | Batik fabric earrings | 19
+j22  | Ankara fabric earrings | 19
+j23  | Raffia statement earrings | 31
+j24  | Multi-strand tribal bead necklace | 68
+j25  | Glass bead bracelet stack, set of 5 | 35
+j26  | Coral-tone bead necklace | 56
+j27  | Amber-tone bead necklace | 54
+j28  | Adinkra symbol ring | 33
+j29  | Sankofa brass pendant | 39
+j30  | Gye Nyame pendant necklace | 41
+j31  | Brass leaf necklace | 37
+j32  | Wooden bead bracelet | 17
+j33  | Leather cord anklet | 16
+j34  | Shell bead necklace | 34
+j35  | Beaded hair clips, set of 4 | 15
+j36  | Maasai beaded belt | 62
+j37  | Beaded keyring | 12
+j38  | Trade bead necklace | 60
+j39  | Brass bead drop earrings | 28
+j40  | Wide beaded cuff | 30
+j41  | Beaded bracelet trio | 26
+j42  | Bone bead choker | 33
+j43  | Cowrie hair accessories | 14
+j44  | Recycled brass ring | 27
+j45  | Beaded lariat necklace | 46
+j46  | Mud cloth print earrings | 21
+j47  | Beaded watch strap | 29
+j48  | Brass chain necklace | 48
+j49  | Stone pendant necklace | 45
+j50  | Beaded statement earrings | 32
+
+== KENTE & FABRICS ==
+f1   | Kente cloth, hand-woven strip | 95
+f2   | Kente-style woven scarf | 48
+f3   | Ankara print fabric, 6 yards | 36
+f4   | Mud cloth throw | 120
+f5   | Adire indigo cloth, 2 yards | 42
+f6   | Kitenge fabric, 6 yards | 34
+f7   | Shweshwe fabric, 5 yards | 38
+f8   | Kanga wrap | 22
+f9   | Kikoy beach towel | 30
+f10  | Bogolan cloth panel | 85
+f11  | Batik fabric, 4 yards | 32
+f12  | Aso oke strip | 70
+f13  | Dashiki shirt | 45
+f14  | Kente graduation stole | 39
+f15  | Kente bow tie | 24
+f16  | Kente tote bag | 40
+f17  | Ankara headwrap (gele) | 28
+f18  | Ankara wrap skirt | 46
+f19  | Cotton kaftan | 58
+f20  | Kente cushion cover | 26
+f21  | Mud cloth cushion cover | 32
+f22  | Indigo table runner | 35
+f23  | Kente table runner | 44
+f24  | Ankara apron | 25
+f25  | Ankara tote bag | 34
+f26  | Woven kente headband | 18
+f27  | Mud cloth wall hanging | 90
+f28  | Kente wall hanging | 110
+f29  | Ankara bucket hat | 27
+f30  | Ankara face-cloth set | 16
+f31  | Indigo scarf | 29
+f32  | Kente strip bookmark set | 10
+f33  | Mud cloth tote bag | 38
+f34  | Ankara print shirt | 49
+f35  | Kente print dress | 78
+f36  | Ankara jumpsuit | 72
+f37  | Adire scarf | 31
+f38  | Kente clutch bag | 36
+f39  | Batik sarong | 26
+f40  | Ankara napkins, set of 4 | 21
+f41  | Mud cloth pillowcase pair | 44
+f42  | Kente throw blanket | 98
+f43  | Kitenge dress | 65
+f44  | Ankara pouch | 14
+f45  | Kente runner for chairs | 30
+f46  | Woven kente bag strap | 17
+f47  | Shweshwe skirt | 42
+f48  | Ankara kids outfit | 33
+f49  | Indigo wall panel | 76
+f50  | Mud cloth fabric, 2 yards | 52
+
+== AFRIKAN ARTEFACTS ==
+a1   | Carved wooden stool | 185
+a2   | Hand-woven storage basket | 64
+a3   | Raffia wall plate | 42
+a4   | Carved wooden mask | 140
+a5   | Akuaba fertility doll | 48
+a6   | Benin-style bronze plaque replica | 130
+a7   | Soapstone bowl | 35
+a8   | Djembe drum | 150
+a9   | Kalimba thumb piano | 28
+a10  | Wooden giraffe pair | 55
+a11  | Ebony elephant carving | 95
+a12  | Maasai shield wall decor | 120
+a13  | Calabash serving bowl | 40
+a14  | Bolga market basket | 46
+a15  | Zulu wire basket | 58
+a16  | Ethiopian coffee set | 88
+a17  | Carved wooden spoon set | 24
+a18  | Carved bowl, large | 52
+a19  | Wooden bead curtain | 34
+a20  | Woven fan | 15
+a21  | Ashanti-style stool, small | 110
+a22  | Carved walking stick | 65
+a23  | Soapstone animal figures, set of 3 | 32
+a24  | Mini djembe, decorative | 38
+a25  | Hand-carved chess set | 145
+a26  | Wooden serving tray | 44
+a27  | Wire art bicycle | 36
+a28  | Beaded calabash | 50
+a29  | Carved wooden bird | 30
+a30  | Hand-woven placemats, set of 4 | 33
+a31  | Banana fibre wall art | 60
+a32  | Raffia basket set of 3 | 70
+a33  | Painted gourd | 26
+a34  | Carved wooden door plaque | 84
+a35  | Tribal mask, small | 45
+a36  | Sisal storage bin | 39
+a37  | Carved wooden bowl with lid | 57
+a38  | Ostrich-egg style decor bowl | 62
+a39  | Wooden salad servers | 21
+a40  | Batik wall art | 75
+a41  | Carved coaster set | 19
+a42  | Dogon-style figure | 98
+a43  | Hand-woven bread basket | 27
+a44  | Carved wooden candle holder | 31
+a45  | Africa map wall carving | 68
+a46  | Beaded wooden animal | 24
+a47  | Handmade clay pot | 43
+a48  | Carved ebony mask | 105
+a49  | Woven laundry basket | 72
+a50  | Handcrafted drum stool | 79

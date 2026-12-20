@@ -7,6 +7,7 @@ window.CONFIG = {
   phone: "+233 59 782 2617",
   address: "Your shop address here",
   hours: "Mon to Sat, 9am to 6pm",
+  imageExt: "jpg",       // photos in the images/ folder named by product code, e.g. images/j1.jpg
   instagram: "",         // full link, optional
   facebook: "",          // full link, optional
   paystackKey: "pk_live_72403d03616d67a248585cc731e2017384ed4b81",       // your Paystack PUBLIC key (starts pk_live_ or pk_test_). Never put your secret key here.

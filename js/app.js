@@ -6,8 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const prod=id=>P.find(p=>p.id===id);
 
 /* sample artwork */
-function art(p){
-  if(p.image)return `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`;
+function svgArt(p){
   const [a,b,c]=p.c;let s="";
   switch(p.pat){
     case"stripes":for(let i=0;i<10;i++)s+=`<rect x="0" y="${i*10}" width="100" height="10" fill="${[a,b,c,b][i%4]}"/>`;
@@ -24,6 +23,12 @@ function art(p){
       for(let i=0;i<8;i++){const y=i*13+8;s+=`<path d="M0 ${y} Q 12.5 ${y-9} 25 ${y} T 50 ${y} T 75 ${y} T 100 ${y}" fill="none" stroke="${i%2?a:b}" stroke-width="5"/>`}
   }
   return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(p.name)}">${s}</svg>`;
+}
+window.__fallback=id=>{const p=prod(id);return p?svgArt(p):""};
+function art(p){
+  const src=p.image||(p.id&&C.imageExt?`images/${p.id}.${C.imageExt}`:"");
+  if(!src)return svgArt(p);
+  return `<img src="${esc(src)}" alt="${esc(p.name)}" loading="lazy" data-id="${esc(p.id||"")}" onerror="this.onerror=null;this.outerHTML=window.__fallback(this.dataset.id)">`;
 }
 window.__art=art;
 $$("[data-art]").forEach(el=>{const id=el.dataset.art;const p=prod(id)||{name:"African pattern",pat:el.dataset.pat||"diamonds",c:(el.dataset.c||"#a8512f,#efe6d6,#1f3b2d").split(",")};el.innerHTML=art(p)});
