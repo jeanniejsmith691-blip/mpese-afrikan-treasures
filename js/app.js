@@ -49,19 +49,23 @@ const grid=$("#grid");
 if(grid){
   const cat=grid.dataset.cat||"all";
   let filter=cat;
+  const PAGE=24;let shown=PAGE;
   const draw=()=>{
     const list=P.filter(p=>filter==="all"||p.cat===filter);
-    grid.innerHTML=list.length?list.map(card).join(""):`<p class="note" style="grid-column:1/-1">No products here yet.</p>`;
+    grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">No products here yet.</p>`;
     $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);openCart()});
+    let m=$("#more");if(!m){m=document.createElement("div");m.id="more";m.style.cssText="text-align:center;margin-top:40px";grid.after(m)}
+    m.innerHTML=list.length>shown?`<button class="btn ghost" id="moreBtn">Show more (${list.length-shown} left)</button>`:"";
+    if($("#moreBtn"))$("#moreBtn").onclick=()=>{shown+=PAGE;draw()};
   };
   const f=$("#filters");
   if(f){
-    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));draw()});
+    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));shown=PAGE;draw()});
   }
   draw();
 }
 const feat=$("#featured");
-if(feat){feat.innerHTML=P.filter((p,i)=>i%3===0).slice(0,4).map(card).join("");
+if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");
   $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);openCart()})}
 
 /* cart */
