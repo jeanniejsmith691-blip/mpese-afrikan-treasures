@@ -1,0 +1,30 @@
+# Mpese African Treasures website
+
+A simple multi-page website: Home, Shop, Jewellery, Kente & Fabrics, African Artefacts, About, Contact, with a cart and WhatsApp ordering. Works on phones and computers.
+
+## 1. Add your details (do this first)
+Open `js/config.js` and fill in:
+- `whatsapp` : your number, digits only, with country code (e.g. `233201234567`)
+- `email`, `phone`, `address`, `hours`, `currency`
+
+Until the WhatsApp number is set, the order buttons send people to the Contact page.
+
+## 2. Add your products
+Open `js/products.js`. Each product is one line. Change the name and price, add or delete lines.
+- `cat` decides which page it shows on: `jewellery`, `fabrics` or `artefacts`.
+- To use a real photo: upload it into an `images/` folder and add `image:"images/my-photo.jpg"` to the product line.
+
+## 3. Edit the text
+About page text is in `gen.py` (search for "Replace this"). After editing, run `python3 gen.py` to rebuild the pages. If you don't use Python, you can edit `about.html` and the other .html files directly instead.
+
+## 4. Put it on GitHub and make it live (GitHub Pages)
+1. On github.com click **New repository**. Name it e.g. `mpese-african-treasures`. Make it **Public**.
+2. Click **uploading an existing file** and drag in everything from this folder (including the `css`, `js` folders and the `.nojekyll` file). Click **Commit changes**.
+3. Go to **Settings → Pages**. Under "Build and deployment" choose **Deploy from a branch**, branch **main**, folder **/ (root)**, then Save.
+4. After about a minute your site is live at `https://YOUR-USERNAME.github.io/mpese-african-treasures/`.
+
+## 5. Your own web address (optional)
+Buy a domain (e.g. mpeseafricantreasures.com), then in Settings → Pages enter it under **Custom domain** and follow GitHub's DNS instructions.
+
+## How ordering works
+Customers add items to the cart and tap **Order on WhatsApp**. The order is written for them and opens in WhatsApp to your number. You confirm stock, delivery and payment with them there. There is no online card payment.
