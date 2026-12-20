@@ -82,8 +82,8 @@ nav.main a:hover,nav.main a.on{color:var(--ink);border-color:var(--accent)}
 .card .acts{display:grid;gap:8px;margin-top:12px}
 .card .add{background:none;border:1px solid var(--line);color:var(--ink);padding:10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .card .add:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
-.card .wabtn{display:block;text-align:center;text-decoration:none;background:var(--wa);color:#fff;padding:10px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.card .wabtn:hover{background:#17703d}
+.card .buy{display:block;width:100%;background:var(--ink);color:var(--bg);border:0;padding:11px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:background .3s,transform .25s}
+.card .buy:hover{background:var(--accent);color:#fff}
 .note{text-align:center;color:var(--mute);font-size:.8rem;margin-top:34px}
 
 /* story / values */
@@ -154,10 +154,10 @@ footer.site p{margin:0;color:var(--mute);font-size:.9rem}
 
 /* ===== animation ===== */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv.shown{opacity:1;transform:none}
 .js .rv.fromleft{transform:translateX(-30px)}
 .js .rv.fromright{transform:translateX(30px) scale(.98)}
-.js .rv.fromleft.in,.js .rv.fromright.in{transform:none}
+.js .rv.fromleft.shown,.js .rv.fromright.shown{transform:none}
 .top{transition:box-shadow .3s}
 .top.scrolled{box-shadow:0 6px 24px rgba(31,27,24,.08)}
 nav.main a{position:relative;border-bottom:0!important}
@@ -202,3 +202,9 @@ nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
   .js .rv{opacity:1;transform:none}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* footer fix: keep each footer column as a normal stacked block */
+footer.site .in>div{display:block}
+footer.site .in>div>*{display:block;width:auto}
+footer.site h4{margin:0 0 10px}
+footer.site p{max-width:320px}

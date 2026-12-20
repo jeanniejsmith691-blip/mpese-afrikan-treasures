@@ -30,7 +30,7 @@ $$("[data-art]").forEach(el=>{const id=el.dataset.art;const p=prod(id)||{name:"A
 
 /* ===== animation ===== */
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
+const io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
 function reveal(root,skip){
   const sel=".hero>*,.pagehead>*,.sechead>*,.tile,.steps>div,.story .in,.vals>div,.prose>*,.visit>*,.marquee,.note,.card,.filters,footer.site .in>div";
   (root||document).querySelectorAll(sel).forEach((el,i)=>{
@@ -40,7 +40,7 @@ function reveal(root,skip){
     if(el.matches(".heroart"))el.classList.add("fromright");
     const sib=[...el.parentNode.children].indexOf(el);
     el.style.transitionDelay=Math.min(sib%6,5)*80+"ms";
-    if(!io||(skip!=null&&i<skip))el.classList.add("in");else io.observe(el);
+    if(!io||(skip!=null&&i<skip))el.classList.add("shown");else io.observe(el);
   });
 }
 window.__reveal=reveal;
@@ -62,12 +62,10 @@ $$("[data-wa]").forEach(a=>{
 
 /* product cards */
 function card(p){
-  const msg=`Hello ${C.shopName}, I'd like to order: 1 x ${p.name} (${money(p.price)}). Is it available?`;
-  const l=waLink(msg);
   return `<article class="card"><div class="art">${art(p)}</div><h3>${esc(p.name)}</h3>
   <div class="meta"><span>${esc((CATS[p.cat]||{}).title||"")}</span><strong>${money(p.price)}</strong></div>
   <div class="acts"><button class="add" data-id="${p.id}">Add to cart</button>
-  <a class="wabtn" ${l?`href="${esc(l)}" target="_blank" rel="noopener"`:`href="contact.html#setup"`}>Order on WhatsApp</a></div></article>`;
+  <button class="buy" data-id="${p.id}">Buy now</button></div></article>`;
 }
 const grid=$("#grid");
 if(grid){
@@ -77,7 +75,7 @@ if(grid){
   const draw=()=>{
     const list=P.filter(p=>filter==="all"||p.cat===filter);
     grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">No products here yet.</p>`;
-    $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});reveal(grid,prevN);prevN=Math.min(list.length,shown);
+    $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});$$("#grid .buy").forEach(b=>b.onclick=()=>buyNow(b.dataset.id));reveal(grid,prevN);prevN=Math.min(list.length,shown);
     let m=$("#more");if(!m){m=document.createElement("div");m.id="more";m.style.cssText="text-align:center;margin-top:40px";grid.after(m)}
     m.innerHTML=list.length>shown?`<button class="btn ghost" id="moreBtn">Show more (${list.length-shown} left)</button>`:"";
     if($("#moreBtn"))$("#moreBtn").onclick=()=>{shown+=PAGE;draw()};
@@ -90,7 +88,7 @@ if(grid){
 }
 const feat=$("#featured");
 if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");
-  $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)})}
+  $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});$$("#featured .buy").forEach(b=>b.onclick=()=>buyNow(b.dataset.id))}
 
 /* cart */
 let cart={};
@@ -125,6 +123,7 @@ function renderCart(){
 }
 function openCart(){$("#drawer").classList.add("on");$("#veil").classList.add("on")}
 function closeCart(){$("#drawer").classList.remove("on");$("#veil").classList.remove("on")}
+function buyNow(id){add(id);openCart();const co=$("#co");if(co){co.classList.add("on");$("#checkoutBtn").style.display="none"}}
 $$(".opencart").forEach(b=>b.onclick=openCart);
 if($("#closeCart")){
   $("#closeCart").onclick=closeCart;$("#veil").onclick=closeCart;
