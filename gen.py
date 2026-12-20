@@ -24,8 +24,7 @@ def page(fname, title, desc, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=@@V@@">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -76,9 +75,9 @@ def page(fname, title, desc, body):
   </div>
 </aside>
 
-<script src="js/config.js"></script>
-<script src="js/products.js"></script>
-<script src="js/app.js"></script>
+<script src="js/config.js?v=@@V@@"></script>
+<script src="js/products.js?v=@@V@@"></script>
+<script src="js/app.js?v=@@V@@"></script>
 </body>
 </html>
 '''
@@ -187,6 +186,7 @@ pages = {
   "contact.html": CONTACT,
 }
 for name, html in pages.items():
+    import time
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
-        f.write(html)
+        f.write(html.replace("@@V@@", str(int(time.time()))))
 print("wrote", len(pages), "pages")

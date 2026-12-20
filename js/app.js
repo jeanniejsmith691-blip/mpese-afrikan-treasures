@@ -30,6 +30,10 @@ $$("[data-art]").forEach(el=>{const id=el.dataset.art;const p=prod(id)||{name:"A
 
 /* ===== animation ===== */
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+if(!reduce&&"IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  setTimeout(()=>{if(!document.querySelector(".rv.shown"))document.documentElement.classList.remove("js")},4000);
+}
 const io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
 function reveal(root,skip){
   const sel=".hero>*,.pagehead>*,.sechead>*,.tile,.steps>div,.story .in,.vals>div,.prose>*,.visit>*,.marquee,.note,.card,.filters,footer.site .in>div";
