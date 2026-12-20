@@ -208,3 +208,102 @@ footer.site .in>div{display:block}
 footer.site .in>div>*{display:block;width:auto}
 footer.site h4{margin:0 0 10px}
 footer.site p{max-width:320px}
+
+/* ===== luxury storefront theme ===== */
+:root{--bg:#f8f3ea;--ink:#1c1510;--mute:#6f6354;--line:#e3d8c3;--accent:#8f6b2a;--card:#efe6d3;
+  --gold:#c9a45c;--gold2:#e3c98f;--espresso:#16100c;--forest:#12251b}
+body{background-color:var(--bg);
+  background-image:radial-gradient(ellipse at 50% -10%,rgba(201,164,92,.14),transparent 55%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath d='M40 6 74 40 40 74 6 40Z' fill='none' stroke='%23b08d4a' stroke-opacity='.10' stroke-width='1'/%3E%3Cpath d='M40 24 56 40 40 56 24 40Z' fill='none' stroke='%23b08d4a' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-attachment:fixed,scroll}
+h1,h2,h3{letter-spacing:.01em}
+
+/* header */
+.top{background:rgba(22,16,12,.96);border-bottom:1px solid rgba(201,164,92,.35)}
+.top.scrolled{box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.logo{color:#f6edd9}.logo span{color:var(--gold)}
+nav.main a{color:#c9bb9c}nav.main a:hover,nav.main a.on{color:#fff}
+nav.main a::after{background:var(--gold)}
+.cartbtn{border-color:var(--gold);color:var(--gold2)}
+.cartbtn:hover{background:var(--gold);color:var(--espresso)}
+.burger{color:var(--gold2)}
+@media(max-width:1000px){nav.main{background:var(--espresso);border-bottom:1px solid rgba(201,164,92,.35)}nav.main a{border-bottom:1px solid rgba(201,164,92,.18)}}
+
+/* hero band */
+.herowrap{background:radial-gradient(ellipse at 78% 35%,#33241a 0%,#1b130e 55%,#120d09 100%);position:relative;overflow:hidden}
+.herowrap::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M60 8 112 60 60 112 8 60Z' fill='none' stroke='%23c9a45c' stroke-opacity='.10'/%3E%3Cpath d='M60 34 86 60 60 86 34 60Z' fill='none' stroke='%23c9a45c' stroke-opacity='.08'/%3E%3C/svg%3E")}
+.herowrap .hero{position:relative}
+.hero h1{color:#f6edd9}
+.hero h1 em{color:var(--gold2)}
+.hero p{color:#c3b393}
+.herowrap .btn{background:var(--gold);color:var(--espresso)}
+.herowrap .btn:hover{background:var(--gold2);color:var(--espresso)}
+.herowrap .btn.wa{background:transparent;color:var(--gold2);border:1px solid var(--gold)}
+.herowrap .btn.wa:hover{background:var(--gold);color:var(--espresso)}
+.heroart{background:transparent;padding:14px;border:1px solid rgba(201,164,92,.65);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.heroart svg{height:100%;width:100%}
+
+/* marquee */
+.marquee{background:#0e0a07;border:0;margin-top:0;border-bottom:1px solid rgba(201,164,92,.35)}
+.marquee span{color:var(--gold)}.marquee span i{color:var(--gold2)}
+
+/* page headers */
+.pagehead{background:linear-gradient(180deg,#1d150f,#16100c);padding:60px 24px 54px;border-bottom:1px solid rgba(201,164,92,.35);margin-bottom:6px}
+.pagehead h1{color:#f6edd9}
+.pagehead p{color:#c3b393}
+.pagehead .crumbs,.pagehead .crumbs a{color:var(--gold)}
+.pagehead h1::after{content:"◆";display:block;font-family:Inter,sans-serif;font-size:.6rem;color:var(--gold);margin-top:16px;letter-spacing:.3em}
+
+/* section headings with ornament */
+.sechead h2::after{content:"— ◆ —";display:block;font-family:Inter,sans-serif;font-size:.62rem;letter-spacing:.35em;color:var(--gold);margin-top:14px}
+.sechead p{color:var(--mute)}
+
+/* buttons on light */
+.btn{background:var(--espresso);color:var(--gold2);border:1px solid var(--espresso)}
+.btn:hover{background:var(--gold);color:var(--espresso);border-color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--espresso);color:var(--gold2)}
+.btn.wa{background:var(--wa);color:#fff;border-color:var(--wa)}
+.btn.wa:hover{background:#17703d;color:#fff;border-color:#17703d}
+
+/* products */
+.card .art{background:#fff;box-shadow:0 18px 34px -22px rgba(22,16,12,.55);outline:1px solid rgba(201,164,92,.7);outline-offset:-9px}
+.card .art::after{background:linear-gradient(to top,rgba(22,16,12,.28),transparent 55%)}
+.card h3{color:var(--ink)}
+.card .meta strong{color:var(--accent);font-weight:500;letter-spacing:.04em}
+.card .add{border-color:var(--gold);color:var(--ink)}
+.card .add:hover,.card .add.added{background:var(--gold);color:var(--espresso);border-color:var(--gold)}
+.card .buy{background:var(--espresso);color:var(--gold2)}
+.card .buy:hover{background:var(--gold);color:var(--espresso)}
+.filters .on,.filters a:hover,.filters button:hover{border-color:var(--gold);color:var(--ink)}
+.tile .art{outline:1px solid rgba(201,164,92,.7);outline-offset:-9px;box-shadow:0 18px 34px -22px rgba(22,16,12,.55)}
+.tile span{color:var(--accent)}
+.tile:hover h3{color:var(--accent)}
+.steps b{color:var(--gold)}
+
+/* story / values band */
+.story{background:radial-gradient(ellipse at 50% 0%,#1d3a2b,var(--forest) 70%);color:#e9dfc8;border-top:1px solid rgba(201,164,92,.35);border-bottom:1px solid rgba(201,164,92,.35)}
+.story h2{color:#f6edd9}
+.story p{color:#cbbf9f}
+.story .vals h3{color:var(--gold2)}
+.story .vals p{color:#bfb292}
+.story .btn.ghost{color:var(--gold2);border-color:var(--gold)}
+.story .btn.ghost:hover{background:var(--gold);color:var(--espresso)}
+
+/* footer */
+footer.site{background:var(--espresso);border-top:1px solid rgba(201,164,92,.5);margin-top:0}
+footer.site h4{color:var(--gold2)}
+footer.site p,footer.site a{color:#b9aa8c}
+footer.site a:hover{color:#fff}
+.copy{color:#8c7f66;border-top:1px solid rgba(201,164,92,.18);padding-top:20px!important;margin:0 24px}
+.story{margin-bottom:0}
+
+/* forms and misc */
+.inp:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.prose h2{color:var(--ink)}
+.visit h2{color:var(--ink)}
+.drawer{border-left:1px solid var(--gold)}
+.drawer>header{background:var(--espresso);border-bottom:1px solid rgba(201,164,92,.4)}
+.drawer>header h2{color:#f6edd9}.drawer>header .x{color:var(--gold2)}
+.sum strong{color:var(--accent)}

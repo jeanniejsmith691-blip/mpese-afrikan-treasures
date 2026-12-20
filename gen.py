@@ -83,14 +83,14 @@ def catpage(fname, key, title, blurb):
 
 _mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Order on WhatsApp','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
 HOME = f'''
-<section class="hero">
+<div class="herowrap"><section class="hero">
   <div>
     <h1>Handcrafted <em>treasures</em> from across Africa</h1>
     <p>Jewellery, kente and fabrics, and artefacts chosen with care and made by skilled artisans.</p>
     <div class="cta"><a class="btn" href="shop.html">Shop the collection</a><a class="btn wa" href="#" data-wa="Hello {SHOP}, I'd like to order.">Order on WhatsApp</a></div>
   </div>
   <div class="heroart" data-art="x" data-pat="diamonds" data-c="#a8512f,#efe6d6,#1f3b2d"></div>
-</section>
+</section></div>
 
 <div class="marquee" aria-hidden="true"><div class="track">MQ</div></div>
 
