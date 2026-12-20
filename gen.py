@@ -40,7 +40,7 @@ def page(fname, title, desc, body):
   </a>
   <nav class="main" id="nav" aria-label="Main">{nav}</nav>
   <div class="right">
-    <button class="cartbtn opencart" aria-label="Open cart">Cart (<span class="cartcount">0</span>)</button>
+    <button class="cartbtn opencart" aria-label="Open cart"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg><span class="cartlabel">Cart</span><span class="cartcount">0</span></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </div></header>

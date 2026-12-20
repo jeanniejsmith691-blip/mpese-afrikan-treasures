@@ -57,7 +57,7 @@ const topbar=$(".top");
 if(topbar){const sc=()=>topbar.classList.toggle("scrolled",scrollY>8);sc();addEventListener("scroll",sc,{passive:true})}
 function bump(btn){
   $$(".cartbtn").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")});
-  if(btn){const t=btn.textContent;btn.classList.add("added");btn.textContent="Added ✓";setTimeout(()=>{btn.classList.remove("added");btn.textContent=t},1100)}
+  if(btn){const t=btn.innerHTML;btn.classList.add("added");btn.innerHTML='<span>Added ✓</span>';setTimeout(()=>{btn.classList.remove("added");btn.innerHTML=t},1100)}
 }
 window.__bump=bump;
 
@@ -73,7 +73,7 @@ $$("[data-wa]").forEach(a=>{
 function card(p){
   return `<article class="card"><div class="art">${art(p)}</div><h3>${esc(p.name)}</h3>
   <div class="meta"><span>${esc((CATS[p.cat]||{}).title||"")}</span><strong>${money(p.price)}</strong></div>
-  <div class="acts"><button class="add" data-id="${p.id}">Add to cart</button>
+  <div class="acts"><button class="add" data-id="${p.id}"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg><span>Add to cart</span></button>
   <button class="buy" data-id="${p.id}">Buy now</button></div></article>`;
 }
 const grid=$("#grid");
