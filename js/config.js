@@ -3,7 +3,7 @@ window.CONFIG = {
   shopName: "Mpese African Treasures",
   currency: "GH₵",       // symbol shown on prices
   whatsapp: "233597822617",   // digits only, with country code
-  email: "", "kofimpese8@gmail.com
+  email: "kofimpese8@gmail.com",
   phone: "+233 59 782 2617",
   address: "Your shop address here",
   hours: "Mon to Sat, 9am to 6pm",
