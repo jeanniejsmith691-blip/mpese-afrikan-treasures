@@ -79,7 +79,6 @@ def catpage(fname, key, title, blurb):
 <h1>{title}</h1><p>{blurb}</p></div>
 <main class="wrap" style="padding-top:34px">
   <div class="grid" id="grid" data-cat="{key}"></div>
-  <p class="note">Sample products and prices. Replace them in js/products.js.</p>
 </main>''')
 
 _mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Order on WhatsApp','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
@@ -129,7 +128,6 @@ SHOP_PAGE = page("shop.html", f"Shop all products | {SHOP}", "Browse all jewelle
     <button data-c="fabrics">Kente &amp; Fabrics</button><button data-c="artefacts">Artefacts</button>
   </div>
   <div class="grid" id="grid" data-cat="all"></div>
-  <p class="note">Sample products and prices. Replace them in js/products.js.</p>
 </main>''')
 
 ABOUT = page("about.html", f"About us | {SHOP}", f"The story behind {SHOP}.", f'''
