@@ -151,3 +151,54 @@ footer.site p{margin:0;color:var(--mute);font-size:.9rem}
 .co.on{display:grid}
 .small{font-size:.78rem;color:var(--mute);margin:0}
 .warn{color:var(--accent)}
+
+/* ===== animation ===== */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.fromleft{transform:translateX(-30px)}
+.js .rv.fromright{transform:translateX(30px) scale(.98)}
+.js .rv.fromleft.in,.js .rv.fromright.in{transform:none}
+.top{transition:box-shadow .3s}
+.top.scrolled{box-shadow:0 6px 24px rgba(31,27,24,.08)}
+nav.main a{position:relative;border-bottom:0!important}
+nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav.main a:hover::after,nav.main a.on::after{transform:scaleX(1)}
+.hero h1 em{display:inline-block;animation:glow 5s ease-in-out infinite}
+@keyframes glow{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.heroart svg{animation:drift 22s ease-in-out infinite alternate;transform-origin:center}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.14) translate(-2%,-2%)}}
+.btn{position:relative;overflow:hidden;transition:background .3s,color .3s,transform .25s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(31,27,24,.18)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg)}
+.btn:hover::after{left:130%;transition:left .7s}
+.card{transition:transform .35s}
+.card:hover{transform:translateY(-6px)}
+.card .art{position:relative}
+.card .art::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(31,27,24,.18),transparent 50%);opacity:0;transition:opacity .4s}
+.card:hover .art::after{opacity:1}
+.card .add.added{background:var(--accent);border-color:var(--accent);color:#fff}
+.tile h3{transition:color .3s,transform .3s}
+.tile:hover h3{color:var(--accent);transform:translateX(6px)}
+.tile span{display:inline-block;transition:transform .3s}
+.tile:hover span{transform:translateX(8px)}
+.cartbtn.bump{animation:bump .5s}
+@keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-2deg)}60%{transform:scale(.96)}100%{transform:scale(1)}}
+.fab{animation:pulse 3.2s ease-out infinite;transition:transform .25s}
+.fab:hover{transform:scale(1.06);animation:none}
+@keyframes pulse{0%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(31,143,78,.5)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 16px rgba(31,143,78,0)}}
+.line{animation:slidein .4s both}
+@keyframes slidein{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--card);margin-top:20px}
+.marquee .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.marquee span{padding:14px 26px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+.marquee span i{color:var(--accent);font-style:normal;margin-left:52px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.vals>div{transition:transform .35s}
+.vals>div:hover{transform:translateY(-5px)}
+.steps b{transition:transform .4s}
+.steps>div:hover b{transform:scale(1.15)}
+@media (prefers-reduced-motion:reduce){
+  .js .rv{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

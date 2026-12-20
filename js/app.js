@@ -28,6 +28,30 @@ function art(p){
 window.__art=art;
 $$("[data-art]").forEach(el=>{const id=el.dataset.art;const p=prod(id)||{name:"African pattern",pat:el.dataset.pat||"diamonds",c:(el.dataset.c||"#a8512f,#efe6d6,#1f3b2d").split(",")};el.innerHTML=art(p)});
 
+/* ===== animation ===== */
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
+function reveal(root,skip){
+  const sel=".hero>*,.pagehead>*,.sechead>*,.tile,.steps>div,.story .in,.vals>div,.prose>*,.visit>*,.marquee,.note,.card,.filters,footer.site .in>div";
+  (root||document).querySelectorAll(sel).forEach((el,i)=>{
+    if(el.classList.contains("rv"))return;
+    el.classList.add("rv");
+    if(el.matches(".hero>div:first-child"))el.classList.add("fromleft");
+    if(el.matches(".heroart"))el.classList.add("fromright");
+    const sib=[...el.parentNode.children].indexOf(el);
+    el.style.transitionDelay=Math.min(sib%6,5)*80+"ms";
+    if(!io||(skip!=null&&i<skip))el.classList.add("in");else io.observe(el);
+  });
+}
+window.__reveal=reveal;
+const topbar=$(".top");
+if(topbar){const sc=()=>topbar.classList.toggle("scrolled",scrollY>8);sc();addEventListener("scroll",sc,{passive:true})}
+function bump(btn){
+  $$(".cartbtn").forEach(b=>{b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")});
+  if(btn){const t=btn.textContent;btn.classList.add("added");btn.textContent="Added ✓";setTimeout(()=>{btn.classList.remove("added");btn.textContent=t},1100)}
+}
+window.__bump=bump;
+
 /* whatsapp */
 const waNum=()=>(C.whatsapp||"").replace(/\D/g,"");
 function waLink(text){return waNum()?`https://wa.me/${waNum()}?text=${encodeURIComponent(text)}`:""}
@@ -49,24 +73,24 @@ const grid=$("#grid");
 if(grid){
   const cat=grid.dataset.cat||"all";
   let filter=cat;
-  const PAGE=24;let shown=PAGE;
+  const PAGE=24;let shown=PAGE,prevN=0;
   const draw=()=>{
     const list=P.filter(p=>filter==="all"||p.cat===filter);
     grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">No products here yet.</p>`;
-    $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);openCart()});
+    $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});reveal(grid,prevN);prevN=Math.min(list.length,shown);
     let m=$("#more");if(!m){m=document.createElement("div");m.id="more";m.style.cssText="text-align:center;margin-top:40px";grid.after(m)}
     m.innerHTML=list.length>shown?`<button class="btn ghost" id="moreBtn">Show more (${list.length-shown} left)</button>`:"";
     if($("#moreBtn"))$("#moreBtn").onclick=()=>{shown+=PAGE;draw()};
   };
   const f=$("#filters");
   if(f){
-    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));shown=PAGE;draw()});
+    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));shown=PAGE;prevN=0;draw()});
   }
   draw();
 }
 const feat=$("#featured");
 if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");
-  $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);openCart()})}
+  $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)})}
 
 /* cart */
 let cart={};
@@ -133,4 +157,6 @@ if(cf){
       :`<span class="warn">Add your WhatsApp number in js/config.js to enable this.</span>`;
   });
 }
+
+reveal();
 })();

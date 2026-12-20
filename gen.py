@@ -23,6 +23,7 @@ def page(fname, title, desc, body):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -79,6 +80,7 @@ def catpage(fname, key, title, blurb):
   <p class="note">Sample products and prices. Replace them in js/products.js.</p>
 </main>''')
 
+_mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Order on WhatsApp','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
 HOME = f'''
 <section class="hero">
   <div>
@@ -88,6 +90,8 @@ HOME = f'''
   </div>
   <div class="heroart" data-art="x" data-pat="diamonds" data-c="#a8512f,#efe6d6,#1f3b2d"></div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="track">MQ</div></div>
 
 <div class="wrap">
   <div class="sechead"><h2>Shop by category</h2></div>
@@ -113,7 +117,7 @@ HOME = f'''
   <div class="in"><h2>Made by hand, chosen with care</h2>
   <p>{SHOP} brings together the work of artisans whose skills have been passed down through generations. We believe beautiful things should be made well and kept for a long time.</p>
   <p style="margin-top:26px"><a class="btn ghost" href="about.html">Our story</a></p></div>
-</section>'''
+</section>'''.replace('MQ',_mq)
 
 SHOP_PAGE = page("shop.html", f"Shop all products | {SHOP}", "Browse all jewellery, kente and fabrics, and African artefacts.", '''
 <div class="pagehead"><div class="crumbs"><a href="index.html">Home</a> / Shop</div><h1>Shop all products</h1><p>Every piece is one of a kind or made in small batches.</p></div>
