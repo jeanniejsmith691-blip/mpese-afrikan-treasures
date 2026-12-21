@@ -12,11 +12,11 @@ j7   | Gold-tone ankh necklace | 44
 j8   | Adinkra brass rings | 28
 j9   | Cowrie shell strands | 64
 j10  | Cowrie and Adinkra drop earrings | 38
-j11  | Leather and bead wrap bracelet | 24
-j12  | Tuareg silver-tone cross pendant | 52
-j13  | Kente bead bracelet | 22
-j14  | Ebony wood bangle | 32
-j15  | Horn and bone earrings | 27
+j11  | Red bead and cowrie long necklace | 24
+j12  | Black bead necklace with carved mask pendant | 52
+j13  | Amber bead necklace with brass mask pendant | 22
+j14  | Black bead and cowrie choker | 32
+j15  | Cowrie shell collar necklace | 27
 j16  | Cowrie anklet | 20
 j17  | Hammered copper cuff | 36
 j18  | Maasai beaded hoop earrings | 29
