@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessories & Footwear | Mpese African Treasures</title>
+<meta name="description" content="Beaded slippers, sandals, hats and bags.">
+<meta property="og:title" content="Accessories & Footwear | Mpese African Treasures">
+<meta property="og:description" content="Beaded slippers, sandals, hats and bags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css?v=1797828453">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="index.html" aria-label="Mpese Afrikan Treasures, home">
+    <svg class="mark" viewBox="0 0 120 120" width="46" height="46" aria-hidden="true">
+      <path class="m-out" pathLength="1" d="M60 6 L114 60 L60 114 L6 60 Z"/>
+      <path class="m-in" pathLength="1" d="M60 18 L102 60 L60 102 L18 60 Z"/>
+      <path class="m-m" pathLength="1" d="M36 80 V46 L60 72 L84 46 V80"/>
+      <path class="m-top" d="M60 24 L66 30 L60 36 L54 30 Z"/>
+      <circle class="m-d d1" cx="50" cy="92" r="2.2"/><circle class="m-d d2" cx="60" cy="92" r="2.2"/><circle class="m-d d3" cx="70" cy="92" r="2.2"/>
+    </svg>
+    <span class="wm"><b>MPESE</b><i>AFRIKAN TREASURES</i></span>
+  </a>
+  <nav class="main" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="jewellery.html">Jewellery</a><a href="kente-fabrics.html">Kente &amp; Fabrics</a><a href="artefacts.html">Artefacts</a><a href="accessories.html" class="on">Accessories</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="right">
+    <button class="cartbtn opencart" aria-label="Open cart"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg><span class="cartlabel">Cart</span><span class="cartcount">0</span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</div></header>
+
+<div class="pagehead"><div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / Accessories & Footwear</div>
+<h1>Accessories & Footwear</h1><p>Beaded slippers, sandals, hats and bags.</p></div>
+<main class="wrap" style="padding-top:34px">
+  <div class="grid" id="grid" data-cat="accessories"></div>
+</main>
+<footer class="site">
+  <div class="in">
+    <div><h4>Mpese African Treasures</h4><p>Handcrafted jewellery, kente and fabrics, and artefacts from across Africa.</p></div>
+    <div><h4>Shop</h4><a href="shop.html">Shop</a><a href="jewellery.html">Jewellery</a><a href="kente-fabrics.html">Kente &amp; Fabrics</a><a href="artefacts.html">Artefacts</a><a href="accessories.html">Accessories</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact us</a><a href="#" data-wa="Hello Mpese African Treasures, I have a question.">WhatsApp us</a><a href="about.html">About us</a></div>
+  </div>
+  <div class="copy">© <span data-year></span> Mpese African Treasures. All rights reserved.</div>
+</footer>
+<a class="fab" href="#" data-wa="Hello Mpese African Treasures, I have a question.">WhatsApp</a>
+
+<div class="veil" id="veil"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></header>
+  <div class="body" id="cartBody"></div>
+  <div class="foot" id="cartFoot">
+    <div class="sum"><span>Subtotal</span><strong id="sub"></strong></div>
+    <button class="btn wa block" id="checkoutBtn">Checkout</button>
+    <div class="co" id="co">
+      <input class="inp" id="oName" placeholder="Your name" aria-label="Your name" autocomplete="name">
+      <input class="inp" id="oEmail" type="email" placeholder="Email (needed for card / mobile money)" aria-label="Email" autocomplete="email">
+      <input class="inp" id="oPhone" placeholder="Phone (optional)" aria-label="Phone" autocomplete="tel">
+      <textarea class="inp" id="oAddr" rows="2" placeholder="Delivery address (optional)" aria-label="Delivery address"></textarea>
+      <button class="btn block" id="payBtn" style="display:none">Pay now (card or mobile money)</button>
+      <button class="btn wa block" id="placeBtn">Send order on WhatsApp</button>
+      <div id="ordResult"></div>
+    </div>
+    <p class="small" id="payNote"></p>
+  </div>
+</aside>
+
+<script src="js/config.js?v=1797828453"></script>
+<script src="js/products.js?v=1797828453"></script>
+<script src="js/app.js?v=1797828453"></script>
+</body>
+</html>

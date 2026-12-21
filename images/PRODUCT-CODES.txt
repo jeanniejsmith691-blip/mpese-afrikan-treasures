@@ -1,4 +1,4 @@
-PRODUCT CODES. Name your photo after the code, e.g. j1.jpg, f12.jpg, a3.jpg
+PRODUCT CODES. Name your photo after the code, e.g. j1.jpg, f12.jpg, a3.jpg, s2.jpg
 (code | product | price)
 
 == JEWELLERY ==
@@ -156,3 +156,15 @@ a47  | Handmade clay pot | 43
 a48  | Carved ebony mask | 105
 a49  | Woven laundry basket | 72
 a50  | Handcrafted drum stool | 79
+
+== ACCESSORIES & FOOTWEAR ==
+s1   | Beaded slippers | 45
+s2   | Beaded leather sandals | 58
+s3   | Kente-trim leather slides | 48
+s4   | Handmade leather sandals | 55
+s5   | Ankara fabric slippers | 32
+s6   | Raffia sun hat | 30
+s7   | Kente print bucket hat | 24
+s8   | Beaded clutch bag | 55
+s9   | Woven straw tote bag | 40
+s10  | Beaded headband | 18

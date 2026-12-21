@@ -6,11 +6,12 @@ SHOP = "Mpese African Treasures"
 
 NAV = [("index.html","Home"),("shop.html","Shop"),("jewellery.html","Jewellery"),
        ("kente-fabrics.html","Kente &amp; Fabrics"),("artefacts.html","Artefacts"),
+       ("accessories.html","Accessories"),
        ("about.html","About"),("contact.html","Contact")]
 
 def page(fname, title, desc, body):
     nav = "".join(f'<a href="{f}"{" class=\"on\"" if f==fname else ""}>{n}</a>' for f,n in NAV)
-    foot_links = "".join(f'<a href="{f}">{n}</a>' for f,n in NAV[1:5])
+    foot_links = "".join(f'<a href="{f}">{n}</a>' for f,n in NAV[1:6])
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,6 +110,7 @@ HOME = f'''
     <a class="tile" href="jewellery.html"><div class="art" data-art="j1"></div><h3>Jewellery</h3><span>Explore →</span></a>
     <a class="tile" href="kente-fabrics.html"><div class="art" data-art="f1"></div><h3>Kente &amp; Fabrics</h3><span>Explore →</span></a>
     <a class="tile" href="artefacts.html"><div class="art" data-art="a1"></div><h3>African Artefacts</h3><span>Explore →</span></a>
+    <a class="tile" href="accessories.html"><div class="art" data-art="s1"></div><h3>Accessories &amp; Footwear</h3><span>Explore →</span></a>
   </div>
 
   <div class="sechead"><h2>Featured pieces</h2></div>
@@ -134,7 +136,7 @@ SHOP_PAGE = page("shop.html", f"Shop all products | {SHOP}", "Browse all jewelle
 <main class="wrap" style="padding-top:34px">
   <div class="filters" id="filters">
     <button class="on" data-c="all">All</button><button data-c="jewellery">Jewellery</button>
-    <button data-c="fabrics">Kente &amp; Fabrics</button><button data-c="artefacts">Artefacts</button>
+    <button data-c="fabrics">Kente &amp; Fabrics</button><button data-c="artefacts">Artefacts</button><button data-c="accessories">Accessories &amp; Footwear</button>
   </div>
   <div class="grid" id="grid" data-cat="all"></div>
 </main>''')
@@ -196,6 +198,7 @@ pages = {
   "jewellery.html": catpage("jewellery.html","jewellery","Jewellery","Beaded, brass and shell pieces made by hand."),
   "kente-fabrics.html": catpage("kente-fabrics.html","fabrics","Kente & Fabrics","Woven kente, Ankara prints and mud cloth."),
   "artefacts.html": catpage("artefacts.html","artefacts","African Artefacts","Carvings, baskets and objects for the home."),
+  "accessories.html": catpage("accessories.html","accessories","Accessories & Footwear","Beaded slippers, sandals, hats and bags."),
   "about.html": ABOUT,
   "contact.html": CONTACT,
 }

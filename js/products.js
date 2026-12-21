@@ -1,5 +1,5 @@
 /* ===== PRODUCTS: edit, add or delete items =====
-   cat:   "jewellery" | "fabrics" | "artefacts"   (decides which page it appears on)
+   cat:   "jewellery" | "fabrics" | "artefacts" | "accessories"   (decides which page it appears on)
    image: optional. Put a photo in the images/ folder and add  image:"images/my-photo.jpg"  to the line.
           Leave it out to show the sample pattern instead.
    pat:   sample pattern if no image: weave | stripes | diamonds | dots | rings | waves
@@ -154,10 +154,21 @@ window.PRODUCTS = [
   {"id":"a47","cat":"artefacts","name":"Handmade clay pot","price":43,"pat":"weave","c":["#4a2e1c","#8a5a2b","#d9b98a"]},
   {"id":"a48","cat":"artefacts","name":"Carved ebony mask","price":105,"pat":"diamonds","c":["#b5532f","#e6c48f","#2a211b"]},
   {"id":"a49","cat":"artefacts","name":"Woven laundry basket","price":72,"pat":"waves","c":["#2a211b","#efe6d6","#8a6a45"]},
-  {"id":"a50","cat":"artefacts","name":"Handcrafted drum stool","price":79,"pat":"weave","c":["#b8893a","#e9d29a","#6b4a17"]}
+  {"id":"a50","cat":"artefacts","name":"Handcrafted drum stool","price":79,"pat":"weave","c":["#b8893a","#e9d29a","#6b4a17"]},
+  {"id":"s1","cat":"accessories","name":"Beaded slippers","price":45,"pat":"dots","c":["#1c4d8c","#e8a23a","#f5efe3"]},
+  {"id":"s2","cat":"accessories","name":"Beaded leather sandals","price":58,"pat":"dots","c":["#2a211b","#efe6d6","#8a6a45"]},
+  {"id":"s3","cat":"accessories","name":"Kente-trim leather slides","price":48,"pat":"stripes","c":["#c79a5f","#8a5a2b","#efe0c4"]},
+  {"id":"s4","cat":"accessories","name":"Handmade leather sandals","price":55,"pat":"weave","c":["#1f3b2d","#e0b04a","#a8512f"]},
+  {"id":"s5","cat":"accessories","name":"Ankara fabric slippers","price":32,"pat":"rings","c":["#a8512f","#e0b04a","#1f3b2d"]},
+  {"id":"s6","cat":"accessories","name":"Raffia sun hat","price":30,"pat":"weave","c":["#1c4d8c","#e8a23a","#f5efe3"]},
+  {"id":"s7","cat":"accessories","name":"Kente print bucket hat","price":24,"pat":"stripes","c":["#2a211b","#efe6d6","#8a6a45"]},
+  {"id":"s8","cat":"accessories","name":"Beaded clutch bag","price":55,"pat":"dots","c":["#c79a5f","#8a5a2b","#efe0c4"]},
+  {"id":"s9","cat":"accessories","name":"Woven straw tote bag","price":40,"pat":"weave","c":["#1f3b2d","#e0b04a","#a8512f"]},
+  {"id":"s10","cat":"accessories","name":"Beaded headband","price":18,"pat":"waves","c":["#a8512f","#e0b04a","#1f3b2d"]}
 ];
 window.CATEGORIES = {
   jewellery:{title:"Jewellery",file:"jewellery.html",blurb:"Beaded, brass and shell pieces made by hand."},
   fabrics:{title:"Kente & Fabrics",file:"kente-fabrics.html",blurb:"Woven kente, Ankara prints and mud cloth."},
-  artefacts:{title:"African Artefacts",file:"artefacts.html",blurb:"Carvings, baskets and objects for the home."}
+  artefacts:{title:"African Artefacts",file:"artefacts.html",blurb:"Carvings, baskets and objects for the home."},
+  accessories:{title:"Accessories & Footwear",file:"accessories.html",blurb:"Beaded slippers, sandals, hats and bags."}
 };

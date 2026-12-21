@@ -389,3 +389,9 @@ footer.site a:hover{color:#fff}
 .herobg .hglow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 40%,rgba(255,207,122,.18),transparent 55%)}
 .herobg.photo .hw,.herobg.photo .hglow{display:none}
 @media(max-width:800px){.herobg .hw{width:130%;right:-45%;opacity:.7}}
+
+/* four category tiles */
+.tiles{grid-template-columns:repeat(4,1fr)}
+.tiles .tile:last-child{grid-column:auto}
+@media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:last-child{grid-column:auto}}
+@media(max-width:480px){.tiles{grid-template-columns:1fr 1fr;gap:14px}.tile h3{font-size:1.3rem}}
