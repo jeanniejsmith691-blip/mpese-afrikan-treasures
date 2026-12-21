@@ -346,3 +346,12 @@ footer.site a:hover{color:#fff}
 .cartbtn .cartcount{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--gold);color:var(--espresso);font-size:.7rem;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .card .add{display:flex;align-items:center;justify-content:center;gap:8px}
 @media(max-width:560px){.cartbtn .cartlabel{display:none}.cartbtn{padding:8px 12px}}
+
+/* about page */
+.prose h2{font-size:2.1rem;margin:46px 0 12px}
+.prose p{margin:0 0 16px}
+.pillars{list-style:none;margin:6px 0 22px;padding:0}
+.pillars li{position:relative;padding:0 0 0 30px;margin:0 0 12px}
+.pillars li::before{content:"";position:absolute;left:6px;top:.62em;width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.pillars b{color:var(--ink);font-weight:500}
+.story .vals h3{font-size:1.55rem}
