@@ -2,16 +2,16 @@ PRODUCT CODES. Name your photo after the code, e.g. j1.jpg, f12.jpg, a3.jpg
 (code | product | price)
 
 == JEWELLERY ==
-j1   | Beaded statement necklace | 58
-j2   | Brass cuff bracelet | 34
-j3   | Cowrie shell earrings | 26
-j4   | Waist beads set | 30
-j5   | Maasai beaded collar necklace | 72
-j6   | Zulu love bead bracelet | 18
-j7   | Recycled glass bead necklace | 44
-j8   | Bolga brass bangle | 28
-j9   | Krobo glass bead necklace | 64
-j10  | Adinkra brass pendant | 38
+j1   | Cowrie shell ring | 58
+j2   | Ankh pendant necklace | 34
+j3   | Cowrie and silver-tone ring set | 26
+j4   | Beaded necklace with brass pendant | 30
+j5   | Wooden bead necklace with carved figure | 72
+j6   | Carved mask pendant necklaces | 18
+j7   | Gold-tone ankh necklace | 44
+j8   | Adinkra brass rings | 28
+j9   | Cowrie shell strands | 64
+j10  | Cowrie and Adinkra drop earrings | 38
 j11  | Leather and bead wrap bracelet | 24
 j12  | Tuareg silver-tone cross pendant | 52
 j13  | Kente bead bracelet | 22
@@ -54,35 +54,35 @@ j49  | Stone pendant necklace | 45
 j50  | Beaded statement earrings | 32
 
 == KENTE & FABRICS ==
-f1   | Kente cloth, hand-woven strip | 95
-f2   | Kente-style woven scarf | 48
-f3   | Ankara print fabric, 6 yards | 36
-f4   | Mud cloth throw | 120
-f5   | Adire indigo cloth, 2 yards | 42
-f6   | Kitenge fabric, 6 yards | 34
-f7   | Shweshwe fabric, 5 yards | 38
-f8   | Kanga wrap | 22
-f9   | Kikoy beach towel | 30
-f10  | Bogolan cloth panel | 85
-f11  | Batik fabric, 4 yards | 32
-f12  | Aso oke strip | 70
-f13  | Dashiki shirt | 45
-f14  | Kente graduation stole | 39
-f15  | Kente bow tie | 24
-f16  | Kente tote bag | 40
-f17  | Ankara headwrap (gele) | 28
-f18  | Ankara wrap skirt | 46
-f19  | Cotton kaftan | 58
-f20  | Kente cushion cover | 26
-f21  | Mud cloth cushion cover | 32
-f22  | Indigo table runner | 35
-f23  | Kente table runner | 44
-f24  | Ankara apron | 25
-f25  | Ankara tote bag | 34
-f26  | Woven kente headband | 18
-f27  | Mud cloth wall hanging | 90
-f28  | Kente wall hanging | 110
-f29  | Ankara bucket hat | 27
+f1   | Brown tunic with white symbol print | 95
+f2   | Adinkra print fabric, black | 48
+f3   | Kente cloth, golden diamond pattern | 36
+f4   | Kente cloth, multicolour zigzag | 120
+f5   | Kente cloth, red and green weave | 42
+f6   | Kente cloth, yellow and green zigzag | 34
+f7   | Kente cloth, blue and green strips | 38
+f8   | Kente cloth, gold and orange | 22
+f9   | Kente cloth, orange and green stripes | 30
+f10  | Kente cloth, gold and maroon | 85
+f11  | Kente cloth, turquoise | 32
+f12  | Kente fitted dress with black panel | 70
+f13  | Kente print mermaid dress | 45
+f14  | Kente print maxi skirt with headwrap | 39
+f15  | Kente print two-piece skirt set | 24
+f16  | Ankara floral maxi skirt | 40
+f17  | Ankara wide-leg trousers, blue horse print | 28
+f18  | Ankara maxi skirt, purple and green circles | 46
+f19  | Gold print wide-leg trousers | 58
+f20  | Ankara waistcoat and shorts set | 26
+f21  | Ankara floral halter top and shorts set | 32
+f22  | Kente print bikini and shorts set | 35
+f23  | Kente print crop top and flared skirt | 44
+f24  | Men's African print shirt, brown | 25
+f25  | Men's embroidered panel shirt, tan | 34
+f26  | Men's T-shirt with African print panel, black | 18
+f27  | Men's T-shirt with African print panel, navy | 90
+f28  | Mud cloth poncho, brown and cream | 110
+f29  | Mud cloth poncho, cream and mustard | 27
 f30  | Ankara face-cloth set | 16
 f31  | Indigo scarf | 29
 f32  | Kente strip bookmark set | 10
