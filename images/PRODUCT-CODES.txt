@@ -168,3 +168,43 @@ s7   | Kente print bucket hat | 24
 s8   | Beaded clutch bag | 55
 s9   | Woven straw tote bag | 40
 s10  | Beaded headband | 18
+s11  | Kente-trim leather sandals, flat | 52
+s12  | Beaded flip-flops | 38
+s13  | Leather and bead gladiator sandals | 64
+s14  | Ankara print canvas shoes | 46
+s15  | Kente print mules | 44
+s16  | Beaded loafers | 68
+s17  | Raffia espadrilles | 42
+s18  | Handwoven slipper socks | 20
+s19  | Beaded house shoes | 36
+s20  | Leather thong sandals with cowrie | 40
+s21  | Kente head tie | 20
+s22  | Ankara headwrap | 22
+s23  | Beaded fascinator hat | 35
+s24  | Kente flat cap | 28
+s25  | Straw sun visor | 18
+s26  | Beaded crossbody bag | 60
+s27  | Kente print backpack | 58
+s28  | Ankara drawstring bag | 26
+s29  | Leather satchel with kente panel | 85
+s30  | Raffia basket bag | 45
+s31  | Beaded coin purse | 16
+s32  | Ankara wallet | 22
+s33  | Kente laptop sleeve | 34
+s34  | Beaded phone pouch | 24
+s35  | Mud cloth tote bag | 38
+s36  | Kente bow tie and pocket square set | 32
+s37  | Ankara necktie | 20
+s38  | Beaded bracelet watch strap | 26
+s39  | Kente suspenders | 30
+s40  | Leather belt with brass buckle | 35
+s41  | Kente print scarf, silk feel | 36
+s42  | Beaded sunglasses chain | 15
+s43  | Ankara hair scrunchies, set of 3 | 12
+s44  | Beaded hair ties, set of 5 | 14
+s45  | Wooden hair comb, carved | 16
+s46  | Beaded keyring | 12
+s47  | Leather passport cover | 25
+s48  | Kente luggage tag | 10
+s49  | Beaded umbrella handle charm | 14
+s50  | Ankara face mask, set of 3 | 15
