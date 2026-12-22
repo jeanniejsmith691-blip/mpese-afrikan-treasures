@@ -169,7 +169,6 @@ s8   | Brown slippers with orange beaded strap | 55
 s9   | Blue slippers with Gye Nyame emblem | 40
 s10  | Black leather slippers with gold studs | 18
 s11  | Ornate ceremonial slippers with gold detail | 52
-s12  | Ornate ceremonial slippers with gold emblems | 38
 s13  | Black velvet cap with gold ornaments | 64
 s14  | Black velvet cap with gold elephant and mask motifs | 46
 s15  | Gold ceremonial crown | 44

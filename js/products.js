@@ -166,7 +166,6 @@ window.PRODUCTS = [
   {"id":"s9","cat":"accessories","name":"Blue slippers with Gye Nyame emblem","price":40,"pat":"weave","c":["#1f3b2d","#e0b04a","#a8512f"]},
   {"id":"s10","cat":"accessories","name":"Black leather slippers with gold studs","price":18,"pat":"waves","c":["#a8512f","#e0b04a","#1f3b2d"]},
   {"id":"s11","cat":"accessories","name":"Ornate ceremonial slippers with gold detail","price":52,"pat":"diamonds","c":["#1f3b2d","#e0b04a","#a8512f"]},
-  {"id":"s12","cat":"accessories","name":"Ornate ceremonial slippers with gold emblems","price":38,"pat":"dots","c":["#b8893a","#e9d29a","#6b4a17"]},
   {"id":"s13","cat":"accessories","name":"Black velvet cap with gold ornaments","price":64,"pat":"stripes","c":["#b5532f","#e6c48f","#2a211b"]},
   {"id":"s14","cat":"accessories","name":"Black velvet cap with gold elephant and mask motifs","price":46,"pat":"weave","c":["#a8512f","#e0b04a","#1f3b2d"]},
   {"id":"s15","cat":"accessories","name":"Gold ceremonial crown","price":44,"pat":"rings","c":["#1c4d8c","#e8a23a","#f5efe3"]},
