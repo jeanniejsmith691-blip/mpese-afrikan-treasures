@@ -158,27 +158,27 @@ a49  | Woven laundry basket | 72
 a50  | Handcrafted drum stool | 79
 
 == ACCESSORIES & FOOTWEAR ==
-s1   | Beaded slippers | 45
-s2   | Beaded leather sandals | 58
-s3   | Kente-trim leather slides | 48
-s4   | Handmade leather sandals | 55
-s5   | Ankara fabric slippers | 32
-s6   | Raffia sun hat | 30
-s7   | Kente print bucket hat | 24
-s8   | Beaded clutch bag | 55
-s9   | Woven straw tote bag | 40
-s10  | Beaded headband | 18
-s11  | Kente-trim leather sandals, flat | 52
-s12  | Beaded flip-flops | 38
-s13  | Leather and bead gladiator sandals | 64
-s14  | Ankara print canvas shoes | 46
-s15  | Kente print mules | 44
-s16  | Beaded loafers | 68
-s17  | Raffia espadrilles | 42
-s18  | Handwoven slipper socks | 20
-s19  | Beaded house shoes | 36
-s20  | Leather thong sandals with cowrie | 40
-s21  | Kente head tie | 20
+s1   | Beaded leather sandals with cowrie shells | 45
+s2   | Beaded leather thong sandals, multicolour | 58
+s3   | Gold-embellished leather slippers, Gye Nyame | 48
+s4   | Gold-disc embellished sandals | 55
+s5   | Royal blue slippers with Adinkra emblems | 32
+s6   | Mustard suede slippers with beaded toe knob | 30
+s7   | Red leather slippers with Adinkra detail | 24
+s8   | Brown slippers with orange beaded strap | 55
+s9   | Blue slippers with Gye Nyame emblem | 40
+s10  | Black leather slippers with gold studs | 18
+s11  | Ornate ceremonial slippers with gold detail | 52
+s12  | Ornate ceremonial slippers with gold emblems | 38
+s13  | Black velvet cap with gold ornaments | 64
+s14  | Black velvet cap with gold elephant and mask motifs | 46
+s15  | Gold ceremonial crown | 44
+s16  | Black velvet conical cap with gold discs | 68
+s17  | Woven hat with red leather and cowrie shells | 42
+s18  | Red leather and raffia conical hat | 20
+s19  | Cowrie shell headpiece with beaded tassels | 36
+s20  | Cowrie shell ear cuff | 40
+s21  | Black velvet headband with gold Adinkra symbols | 20
 s22  | Ankara headwrap | 22
 s23  | Beaded fascinator hat | 35
 s24  | Kente flat cap | 28
