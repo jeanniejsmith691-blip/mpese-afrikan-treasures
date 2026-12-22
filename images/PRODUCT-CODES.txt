@@ -19,17 +19,17 @@ j14  | Black bead and cowrie choker | 32
 j15  | Cowrie shell collar necklace | 27
 j16  | Cowrie anklet | 20
 j17  | Hammered copper cuff | 36
-j18  | Maasai beaded hoop earrings | 29
-j19  | Seed bead choker | 25
-j20  | Brass hoop earrings | 23
-j21  | Batik fabric earrings | 19
-j22  | Ankara fabric earrings | 19
-j23  | Raffia statement earrings | 31
-j24  | Multi-strand tribal bead necklace | 68
-j25  | Glass bead bracelet stack, set of 5 | 35
-j26  | Coral-tone bead necklace | 56
-j27  | Amber-tone bead necklace | 54
-j28  | Adinkra symbol ring | 33
+j18  | Brass cone-hat ring | 29
+j19  | Brass Africa map ring | 25
+j20  | Brass cowrie ring | 23
+j21  | Brass concentric disc ring | 19
+j22  | Brass Adinkra symbol ring | 19
+j23  | Brass Gye Nyame ring | 31
+j24  | Brass ankh rings, pair | 68
+j25  | Braided leather and cowrie rings | 35
+j26  | Brass mask and band rings | 56
+j27  | Brass Adinkra cross ring | 54
+j28  | Gold-tone Adinkra ring | 33
 j29  | Sankofa brass pendant | 39
 j30  | Gye Nyame pendant necklace | 41
 j31  | Brass leaf necklace | 37
