@@ -93,7 +93,7 @@ def catpage(fname, key, title, blurb):
   <div class="grid" id="grid" data-cat="{key}"></div>
 </main>''')
 
-_mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Order on WhatsApp','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
+_mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Pay by card or mobile money','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
 HOME = f'''
 <div class="herowrap"><div class="herobg" id="herobg" aria-hidden="true"></div><section class="hero">
   <div>
@@ -119,11 +119,11 @@ HOME = f'''
   <div class="grid" id="featured"></div>
   <p class="note"><a class="btn ghost" href="shop.html">View all products</a></p>
 
-  <div class="sechead"><h2>How to order</h2><p>Simple, personal, and no account needed.</p></div>
+  <div class="sechead"><h2>How to order</h2><p>Pay securely by card or mobile money. No account needed.</p></div>
   <div class="steps">
-    <div><b>1</b><h3>Choose</h3><p>Browse the shop and add your favourites to the cart.</p></div>
-    <div><b>2</b><h3>Send on WhatsApp</h3><p>One tap sends your order to us, ready written.</p></div>
-    <div><b>3</b><h3>We confirm</h3><p>We confirm stock, delivery and payment with you directly.</p></div>
+    <div><b>1</b><h3>Choose</h3><p>Browse the shop, pick your size if needed, and add your favourites to the cart.</p></div>
+    <div><b>2</b><h3>Pay online</h3><p>Open your cart, tap Checkout, choose your delivery area, then tap Pay now to pay by card or mobile money.</p></div>
+    <div><b>3</b><h3>We deliver</h3><p>Once your payment is received, we confirm your order and arrange delivery. Prefer to chat first? You can also send your order on WhatsApp.</p></div>
   </div>
 </div>
 
@@ -200,7 +200,7 @@ CONTACT = page("contact.html", f"Contact us | {SHOP}", f"Contact {SHOP} or order
 </section>''')
 
 pages = {
-  "index.html": page("index.html", f"{SHOP} | African jewellery, kente and artefacts", f"{SHOP}: handcrafted jewellery, kente and fabrics, and African artefacts. Order easily on WhatsApp.", HOME),
+  "index.html": page("index.html", f"{SHOP} | African jewellery, kente and artefacts", f"{SHOP}: handcrafted jewellery, kente and fabrics, and African artefacts. Pay securely by card or mobile money.", HOME),
   "shop.html": SHOP_PAGE,
   "jewellery.html": catpage("jewellery.html","jewellery","Jewellery","Beaded, brass and shell pieces made by hand."),
   "kente-fabrics.html": catpage("kente-fabrics.html","fabrics","Kente & Fabrics","Woven kente, Ankara prints and mud cloth."),
