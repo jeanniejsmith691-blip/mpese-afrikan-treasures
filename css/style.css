@@ -460,3 +460,5 @@ body.noscroll{overflow:hidden}
 @keyframes glow{0%,100%{box-shadow:0 0 0 rgba(201,164,92,0)}50%{box-shadow:0 0 22px rgba(201,164,92,.45)}}
 @keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){.fphoto,.fphoto .pic img,.fphoto .pic::after,.fphoto::before,.fphoto figcaption,.fphoto figcaption::before,.fphoto figcaption::after{animation:none!important}}
+/* founder photo: no gold border */
+.fphoto::before{display:none!important}
