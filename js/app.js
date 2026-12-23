@@ -69,78 +69,124 @@ $$("[data-wa]").forEach(a=>{
   if(l){a.href=l;a.target="_blank";a.rel="noopener"}else{a.href="contact.html#setup";}
 });
 
+/* product options */
+const SIZE_RULES=[
+  [/slipper|sandal|shoe|sneaker|boot|footwear/i,["36","37","38","39","40","41","42","43","44","45"]],
+  [/\bring\b|rings\b/i,["6","7","8","9","10","11"]],
+  [/dress|shirt|kaftan|dashiki|jacket|agbada|smock|top\b|blouse|batakari|outfit|gown|robe/i,["S","M","L","XL","XXL"]]
+];
+const sizesOf=p=>p.sizes||(p.cat==="artefacts"?null:(SIZE_RULES.find(r=>r[0].test(p.name))||[])[1])||null;
+const soldOut=p=>p.badge==="sold";
+const BADGE={new:"New",sale:"Sale",sold:"Sold out"};
+const ICON='<svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg>';
+const priceHTML=p=>p.oldPrice&&p.oldPrice>p.price?`<strong><s class="old">${money(p.oldPrice)}</s> ${money(p.price)}</strong>`:`<strong>${money(p.price)}</strong>`;
+const descOf=p=>p.desc||`${p.name}. A handpicked piece from ${C.shopName}, sourced from African artisans. Tell us on WhatsApp if you would like more photos.`;
+
 /* product cards */
 function card(p){
-  return `<article class="card"><div class="art">${art(p)}</div><h3>${esc(p.name)}</h3>
-  <div class="meta"><span>${esc((CATS[p.cat]||{}).title||"")}</span><strong>${money(p.price)}</strong></div>
-  <div class="acts"><button class="add" data-id="${p.id}"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg><span>Add to cart</span></button>
-  <button class="buy" data-id="${p.id}">Buy now</button></div></article>`;
+  const out=soldOut(p),sz=sizesOf(p);
+  const addBtn=out?`<button class="add" disabled><span>Sold out</span></button>`:`<button class="add" data-id="${p.id}">${ICON}<span>${sz?"Choose size":"Add to cart"}</span></button>`;
+  const buyBtn=out?"":`<button class="buy" data-id="${p.id}">Buy now</button>`;
+  return `<article class="card${out?" soldout":""}"><div class="art" data-q="${p.id}" role="button" tabindex="0" aria-label="Quick view: ${esc(p.name)}">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}<span class="qv">Quick view</span></div><h3 data-q="${p.id}">${esc(p.name)}</h3>
+  <div class="meta"><span>${esc((CATS[p.cat]||{}).title||"")}</span>${priceHTML(p)}</div>
+  <div class="acts">${addBtn}${buyBtn}</div></article>`;
+}
+function wire(root){
+  root.querySelectorAll(".add[data-id]").forEach(b=>b.onclick=()=>{const p=prod(b.dataset.id);if(sizesOf(p))openQV(p.id);else{add(p.id);bump(b)}});
+  root.querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const p=prod(b.dataset.id);if(sizesOf(p))openQV(p.id,true);else buyNow(p.id)});
+  root.querySelectorAll("[data-q]").forEach(e=>{e.onclick=()=>openQV(e.dataset.q);e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();openQV(e.dataset.q)}}});
 }
 const grid=$("#grid");
 if(grid){
   const cat=grid.dataset.cat||"all";
-  let filter=cat;
+  let filter=cat,q="",sort="";
   const PAGE=24;let shown=PAGE,prevN=0;
+  const tb=document.createElement("div");tb.className="toolbar";
+  tb.innerHTML=`<input class="inp" id="srch" type="search" placeholder="Search products" aria-label="Search products"><select class="inp" id="sortSel" aria-label="Sort products"><option value="">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A to Z</option></select>`;
+  grid.before(tb);
   const draw=()=>{
-    const list=P.filter(p=>filter==="all"||p.cat===filter);
-    grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">No products here yet.</p>`;
-    $$("#grid .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});$$("#grid .buy").forEach(b=>b.onclick=()=>buyNow(b.dataset.id));reveal(grid,prevN);prevN=Math.min(list.length,shown);
+    let list=P.filter(p=>(filter==="all"||p.cat===filter)&&(!q||(p.name+" "+((CATS[p.cat]||{}).title||"")).toLowerCase().includes(q)));
+    if(sort==="lo")list=[...list].sort((x,y)=>x.price-y.price);
+    if(sort==="hi")list=[...list].sort((x,y)=>y.price-x.price);
+    if(sort==="az")list=[...list].sort((x,y)=>x.name.localeCompare(y.name));
+    grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">${q?"Nothing matches your search.":"No products here yet."}</p>`;
+    wire(grid);reveal(grid,prevN);prevN=Math.min(list.length,shown);
     let m=$("#more");if(!m){m=document.createElement("div");m.id="more";m.style.cssText="text-align:center;margin-top:40px";grid.after(m)}
     m.innerHTML=list.length>shown?`<button class="btn ghost" id="moreBtn">Show more (${list.length-shown} left)</button>`:"";
     if($("#moreBtn"))$("#moreBtn").onclick=()=>{shown+=PAGE;draw()};
   };
+  const reset=()=>{shown=PAGE;prevN=0;draw()};
+  $("#srch").oninput=e=>{q=e.target.value.trim().toLowerCase();reset()};
+  $("#sortSel").onchange=e=>{sort=e.target.value;reset()};
   const f=$("#filters");
   if(f){
-    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));shown=PAGE;prevN=0;draw()});
+    f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));reset()});
   }
   draw();
 }
 const feat=$("#featured");
-if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");
-  $$("#featured .add").forEach(b=>b.onclick=()=>{add(b.dataset.id);bump(b)});$$("#featured .buy").forEach(b=>b.onclick=()=>buyNow(b.dataset.id))}
+if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");wire(feat)}
 
-/* cart */
+/* cart: keys are "id" or "id|size|note" */
 let cart={};
 try{cart=JSON.parse(localStorage.getItem("mpese-cart")||"{}")}catch(e){cart={}}
-Object.keys(cart).forEach(id=>{if(!prod(id))delete cart[id]});
+const pk=k=>{const [id,size,note]=k.split("|");return {p:prod(id),size:size||"",note:note||""}};
+Object.keys(cart).forEach(k=>{if(!pk(k).p||!(cart[k]>0))delete cart[k]});
 const save=()=>{try{localStorage.setItem("mpese-cart",JSON.stringify(cart))}catch(e){}};
-const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+prod(id).price*q,0);
-function add(id){cart[id]=(cart[id]||0)+1;save();renderCart()}
-function setQty(id,q){if(q<=0)delete cart[id];else cart[id]=q;save();renderCart()}
+const sub=()=>Object.entries(cart).reduce((s,[k,q])=>s+pk(k).p.price*q,0);
+const areas=()=>Array.isArray(C.delivery)&&C.delivery.length?C.delivery:[];
+const area=()=>{const s=$("#oArea");return s&&areas()[s.value]?areas()[s.value]:null};
+const delFee=()=>{const a=area();return a&&typeof a.fee==="number"?a.fee:0};
+const quoted=()=>{const a=area();return !!a&&a.fee==null};
+const total=()=>sub()+delFee();
+const label=k=>{const {p,size,note}=pk(k);return p.name+(size?` (Size ${size})`:"")+(note?` [${note}]`:"")};
+function add(id,size,note,n){const k=id+(size||note?`|${size||""}|${(note||"").replace(/\|/g," ")}`:"");cart[k]=(cart[k]||0)+(n||1);save();renderCart()}
+function setQty(k,q){if(q<=0)delete cart[k];else cart[k]=q;save();renderCart()}
 function orderText(){
-  const lines=Object.keys(cart).map(id=>`- ${cart[id]} x ${prod(id).name} (${money(prod(id).price*cart[id])})`);
-  let t=`Hello ${C.shopName}, I'd like to order:\n\n${lines.join("\n")}\n\nSubtotal: ${money(total())}`;
+  const lines=Object.keys(cart).map(k=>`- ${cart[k]} x ${label(k)} (${money(pk(k).p.price*cart[k])})`);
+  let t=`Hello ${C.shopName}, I'd like to order:\n\n${lines.join("\n")}\n\nSubtotal: ${money(sub())}`;
+  const a=area();
+  if(a)t+=`\nDelivery (${a.name}): ${a.fee==null?"to be confirmed":a.fee===0?"free":money(a.fee)}`;
+  t+=`\nTotal: ${money(total())}${quoted()?" + delivery":""}`;
   const n=($("#oName")||{}).value,ph=($("#oPhone")||{}).value,ad=($("#oAddr")||{}).value;
   if(n)t+=`\n\nName: ${n}`;if(ph)t+=`\nPhone: ${ph}`;if(ad)t+=`\nDelivery address: ${ad}`;
   return t;
 }
 function renderCart(){
-  const ids=Object.keys(cart);
-  $$(".cartcount").forEach(e=>e.textContent=ids.reduce((s,i)=>s+cart[i],0));
+  const keys=Object.keys(cart);
+  $$(".cartcount").forEach(e=>e.textContent=keys.reduce((s,i)=>s+cart[i],0));
   const body=$("#cartBody");if(!body)return;
-  $("#sub").textContent=money(total());
-  body.innerHTML=ids.length?ids.map(id=>{const p=prod(id);return `
+  $("#sub").textContent=money(sub());
+  const hasA=areas().length>0;
+  $("#delRow").style.display=$("#totRow").style.display=keys.length&&hasA?"":"none";
+  const a=area();
+  $("#delAmt").textContent=!a?"":a.fee==null?"Quoted on WhatsApp":a.fee===0?"Free":money(a.fee);
+  $("#tot").textContent=money(total())+(quoted()?" + delivery":"");
+  body.innerHTML=keys.length?keys.map(k=>{const {p,size,note}=pk(k);return `
     <div class="line"><div class="t">${art(p)}</div>
-    <div><h4>${esc(p.name)}</h4><div class="qty"><button data-d="-1" data-id="${id}" aria-label="One less">−</button><span>${cart[id]}</span><button data-d="1" data-id="${id}" aria-label="One more">+</button></div></div>
-    <div style="text-align:right">${money(p.price*cart[id])}<button class="rm" data-id="${id}">Remove</button></div></div>`}).join(""):`<div class="empty">Your cart is empty.</div>`;
+    <div><h4>${esc(p.name)}</h4>${size||note?`<div class="opt">${size?"Size "+esc(size):""}${size&&note?" · ":""}${esc(note)}</div>`:""}<div class="qty"><button data-d="-1" data-id="${esc(k)}" aria-label="One less">−</button><span>${cart[k]}</span><button data-d="1" data-id="${esc(k)}" aria-label="One more">+</button></div></div>
+    <div style="text-align:right">${money(p.price*cart[k])}<button class="rm" data-id="${esc(k)}">Remove</button></div></div>`}).join(""):`<div class="empty">Your cart is empty.</div>`;
   body.querySelectorAll(".qty button").forEach(b=>b.onclick=()=>setQty(b.dataset.id,cart[b.dataset.id]+Number(b.dataset.d)));
   body.querySelectorAll(".rm").forEach(b=>b.onclick=()=>setQty(b.dataset.id,0));
-  $("#cartFoot").style.display=ids.length?"":"none";
-  if(!ids.length)$("#co").classList.remove("on");
-  $("#checkoutBtn").style.display=ids.length&&!$("#co").classList.contains("on")?"":"none";
+  $("#cartFoot").style.display=keys.length?"":"none";
+  if(!keys.length)$("#co").classList.remove("on");
+  $("#checkoutBtn").style.display=keys.length&&!$("#co").classList.contains("on")?"":"none";
   $("#payNote").textContent=C.shipping;
 }
 function openCart(){$("#drawer").classList.add("on");$("#veil").classList.add("on")}
 function closeCart(){$("#drawer").classList.remove("on");$("#veil").classList.remove("on")}
-function buyNow(id){add(id);openCart();const co=$("#co");if(co){co.classList.add("on");$("#checkoutBtn").style.display="none"}}
+function buyNow(id,size,note){add(id,size,note);openCart();const co=$("#co");if(co){co.classList.add("on");$("#checkoutBtn").style.display="none"}}
 $$(".opencart").forEach(b=>b.onclick=openCart);
 if($("#closeCart")){
+  const sel=$("#oArea");
+  if(sel){if(areas().length){sel.innerHTML=`<option value="" disabled selected>Delivery area</option>`+areas().map((x,i)=>`<option value="${i}">${esc(x.name)}${typeof x.fee==="number"?" ("+(x.fee?money(x.fee):"free")+")":""}</option>`).join("");sel.onchange=renderCart}else sel.style.display="none"}
   $("#closeCart").onclick=closeCart;$("#veil").onclick=closeCart;
   addEventListener("keydown",e=>{if(e.key==="Escape")closeCart()});
   $("#checkoutBtn").onclick=()=>{$("#co").classList.add("on");$("#checkoutBtn").style.display="none"};
   $("#placeBtn").onclick=()=>{
     const out=$("#ordResult");
     if(!$("#oName").value.trim()){out.innerHTML=`<p class="small warn">Please add your name.</p>`;return}
+    if(areas().length&&!area()){out.innerHTML=`<p class="small warn">Please choose a delivery area.</p>`;return}
     const txt=orderText(),l=waLink(txt);
     if(l){window.open(l,"_blank","noopener");out.innerHTML=`<p class="small">WhatsApp should have opened with your order. If not, <a href="${esc(l)}" target="_blank" rel="noopener">tap here</a>.</p>`}
     else{out.innerHTML=`<p class="small warn">The shop's WhatsApp number isn't set up yet.</p>`}
@@ -154,9 +200,11 @@ if($("#closeCart")){
     payBtn.onclick=()=>{
       const out=$("#ordResult"),name=$("#oName").value.trim(),email=$("#oEmail").value.trim();
       if(!name||!/^\S+@\S+\.\S+$/.test(email)){out.innerHTML=`<p class="small warn">Please add your name and a valid email to pay online.</p>`;return}
+      if(areas().length&&!area()){out.innerHTML=`<p class="small warn">Please choose a delivery area first.</p>`;return}
+      if(quoted()){out.innerHTML=`<p class="small warn">Delivery outside Ghana is quoted on WhatsApp. Please send your order on WhatsApp and we will confirm the total.</p>`;return}
       if(!window.PaystackPop){out.innerHTML=`<p class="small warn">Payment is still loading or is blocked. Please try again, or send the order on WhatsApp.</p>`;return}
       const amount=Math.round(total()*100);if(amount<=0)return;
-      const items=Object.keys(cart).map(id=>`${cart[id]} x ${prod(id).name}`).join("; ");
+      const items=Object.keys(cart).map(k=>`${cart[k]} x ${label(k)}`).join("; ")+(area()?`; Delivery: ${area().name}`:"");
       const h=PaystackPop.setup({
         key:C.paystackKey,email:email,amount:amount,currency:C.paystackCurrency||"GHS",
         ref:"MPESE-"+Date.now(),
@@ -179,6 +227,32 @@ if($("#closeCart")){
   }
   renderCart();
 }
+
+/* quick view */
+const qvEl=document.createElement("div");qvEl.className="qvmodal";qvEl.id="qv";qvEl.innerHTML='<div class="qvbox" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" id="qvX" aria-label="Close">×</button><div id="qvBody"></div></div>';
+document.body.appendChild(qvEl);
+function closeQV(){qvEl.classList.remove("on");document.body.classList.remove("noscroll")}
+function openQV(id,buy){
+  const p=prod(id);if(!p)return;const sz=sizesOf(p),out=soldOut(p);
+  const shareTxt=`Hello, have a look at this from ${C.shopName}: ${p.name} (${money(p.price)}). ${location.origin==="null"?"":location.href.split("#")[0]}`;
+  $("#qvBody").innerHTML=`<div class="qvgrid"><div class="qvimg">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}</div>
+  <div class="qvinfo"><p class="small cat">${esc((CATS[p.cat]||{}).title||"")}</p><h2>${esc(p.name)}</h2><p class="qvprice">${priceHTML(p)}</p><p class="qvdesc">${esc(descOf(p))}</p>
+  ${sz?`<p class="small lab">Size</p><div class="sizes" id="qvSizes">${sz.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
+  ${out?"":`<input class="inp" id="qvNote" placeholder="Colour or notes (optional)" aria-label="Colour or notes" maxlength="60">`}
+  <p class="small warn" id="qvErr"></p>
+  ${out?`<p class="small">This piece is sold out. Message us on WhatsApp to ask about a similar one.</p>`:`<div class="acts"><button class="add" id="qvAdd">${ICON}<span>Add to cart</span></button><button class="buy" id="qvBuy">Buy now</button></div>`}
+  <a class="btn ghost block" id="qvShare" target="_blank" rel="noopener" href="${esc(waLink(shareTxt)||"#")}">Share on WhatsApp</a></div></div>`;
+  let size="";
+  $$("#qvSizes button").forEach(b=>b.onclick=()=>{size=b.dataset.s;$$("#qvSizes button").forEach(x=>x.classList.toggle("on",x===b));$("#qvErr").textContent=""});
+  const go=now=>{if(sz&&!size){$("#qvErr").textContent="Please choose a size.";return}
+    const note=($("#qvNote").value||"").trim();
+    if(now){closeQV();buyNow(p.id,size,note)}else{add(p.id,size,note);bump($("#qvAdd"))}};
+  if(!out){$("#qvAdd").onclick=()=>go(false);$("#qvBuy").onclick=()=>go(true)}
+  qvEl.classList.add("on");document.body.classList.add("noscroll");
+  if(buy&&sz)$("#qvErr").textContent="Please choose a size, then tap Buy now.";
+}
+$("#qvX").onclick=closeQV;qvEl.onclick=e=>{if(e.target===qvEl)closeQV()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeQV()});
 
 /* menu */
 const bg=$("#burger"),nav=$("#nav");

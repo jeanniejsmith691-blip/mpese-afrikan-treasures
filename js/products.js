@@ -2,6 +2,10 @@
    cat:   "jewellery" | "fabrics" | "artefacts" | "accessories"   (decides which page it appears on)
    image: optional. Put a photo in the images/ folder and add  image:"images/my-photo.jpg"  to the line.
           Leave it out to show the sample pattern instead.
+   badge: optional. "new" | "sale" | "sold"  (sold = Sold out, buttons disabled)
+   oldPrice: optional, with badge "sale": the crossed-out old price
+   desc:  optional short description shown in Quick view
+   sizes: optional, e.g. ["S","M","L"]. Shoes, rings and garments get sizes automatically by name.
    pat:   sample pattern if no image: weave | stripes | diamonds | dots | rings | waves
    These are SAMPLE products (50 per category) with sample prices. Replace them with your own. */
 window.PRODUCTS = [

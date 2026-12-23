@@ -35,3 +35,9 @@ Customers add items to the cart and tap **Order on WhatsApp**. The order is writ
 3. Keep `paystackCurrency` as `GHS` for Ghana. Prices on the site are shown in the `currency` symbol (GH₵).
 4. A "Pay now (card or mobile money)" button then appears at checkout. Test with a `pk_test_` key first.
 5. Each payment shows in your Paystack dashboard with the customer's name, phone, address and items. Check that the amount matches the order before you deliver.
+
+## Search, quick view, delivery and badges
+- **Search and sort** appear above the products on the Shop and category pages.
+- **Quick view**: tap a photo or name. Shoes, rings and clothes ask for a size automatically. Add `sizes:["S","M"]` or `desc:"..."` to a product line to customise.
+- **Badges**: add `badge:"new"`, `badge:"sale"` (with `oldPrice:150`) or `badge:"sold"` to a product line in js/products.js.
+- **Delivery fees**: edit the `delivery` list in js/config.js (fees are samples). `fee:null` means you quote it on WhatsApp.

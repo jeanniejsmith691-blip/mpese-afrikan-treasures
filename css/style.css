@@ -395,3 +395,41 @@ footer.site a:hover{color:#fff}
 .tiles .tile:last-child{grid-column:auto}
 @media(max-width:800px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:last-child{grid-column:auto}}
 @media(max-width:480px){.tiles{grid-template-columns:1fr 1fr;gap:14px}.tile h3{font-size:1.3rem}}
+
+/* ===== best value: toolbar, badges, quick view, delivery ===== */
+.toolbar{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 auto 32px;max-width:640px}
+.toolbar .inp{margin:0;flex:1 1 220px}
+.toolbar select.inp{flex:0 1 200px}
+.badge{position:absolute;top:10px;left:10px;z-index:2;padding:5px 11px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--bg)}
+.badge.sale{background:#9b2c1f;color:#fff}.badge.new{background:var(--accent);color:#fff}.badge.sold{background:#6b6259;color:#fff}
+.card .art{cursor:zoom-in}
+.card h3[data-q]{cursor:pointer}
+.card .qv{position:absolute;left:0;right:0;bottom:0;z-index:2;text-align:center;padding:9px;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;background:rgba(22,16,12,.78);color:#f8f3ea;transform:translateY(100%);transition:transform .3s}
+.card:hover .qv,.card .art:focus-visible .qv{transform:none}
+.card.soldout .art img,.card.soldout .art svg{filter:grayscale(.85);opacity:.7}
+.card .add:disabled{opacity:.5;cursor:not-allowed}
+.old{opacity:.55;font-weight:400;margin-right:4px}
+.qvmodal{position:fixed;inset:0;z-index:50;background:rgba(22,16,12,.72);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.qvmodal.on{display:flex}
+.qvbox{position:relative;background:var(--bg);width:min(900px,100%);max-height:94vh;overflow:auto;padding:26px}
+.qvbox .x{position:absolute;top:10px;right:14px;z-index:3;background:none;border:0;font-size:2rem;line-height:1;color:var(--ink)}
+.qvgrid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.qvimg{position:relative;aspect-ratio:1;background:var(--card);overflow:hidden}
+.qvimg svg,.qvimg img{width:100%;height:100%;object-fit:cover;display:block}
+.qvinfo{display:grid;gap:12px}
+.qvinfo h2{font-size:2rem;line-height:1.1;margin:0}
+.qvinfo .cat{text-transform:uppercase;letter-spacing:.16em;color:var(--mute);margin:0}
+.qvprice{font-size:1.25rem;margin:0}.qvdesc{color:var(--mute);margin:0}
+.qvinfo .lab{margin:4px 0 -4px;text-transform:uppercase;letter-spacing:.14em}
+.sizes{display:flex;flex-wrap:wrap;gap:8px}
+.sizes button{min-width:46px;padding:9px 12px;background:none;border:1px solid var(--line);color:var(--ink)}
+.sizes button.on,.sizes button:hover{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.qvinfo .acts{display:grid;gap:8px}
+.qvinfo .add{background:none;border:1px solid var(--line);color:var(--ink);padding:11px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.qvinfo .buy{background:var(--ink);color:var(--bg);border:0;padding:12px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.qvinfo .warn{margin:0;min-height:1em}
+body.noscroll{overflow:hidden}
+.line .opt{font-size:.78rem;color:var(--mute);margin:2px 0 4px}
+.drawer .sum.sm{font-size:.9rem;color:var(--mute)}
+#oArea{width:100%}
+@media(max-width:680px){.qvgrid{grid-template-columns:1fr}.qvbox{padding:18px}}
