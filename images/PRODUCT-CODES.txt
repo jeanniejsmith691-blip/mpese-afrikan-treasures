@@ -1,209 +1,209 @@
-PRODUCT CODES. Name your photo after the code, e.g. j1.jpg, f12.jpg, a3.jpg, s2.jpg
-(code | product | price)
+PRODUCT CODES (photo file name = code + .jpg). [x] = photo uploaded
 
-== JEWELLERY ==
-j1   | Cowrie shell ring | 58
-j2   | Ankh pendant necklace | 34
-j3   | Cowrie and silver-tone ring set | 26
-j4   | Beaded necklace with brass pendant | 30
-j5   | Wooden bead necklace with carved figure | 72
-j6   | Carved mask pendant necklaces | 18
-j7   | Gold-tone ankh necklace | 44
-j8   | Adinkra brass rings | 28
-j9   | Cowrie shell strands | 64
-j10  | Cowrie and Adinkra drop earrings | 38
-j11  | Red bead and cowrie long necklace | 24
-j12  | Black bead necklace with carved mask pendant | 52
-j13  | Amber bead necklace with brass mask pendant | 22
-j14  | Black bead and cowrie choker | 32
-j15  | Cowrie shell collar necklace | 27
-j16  | Cowrie anklet | 20
-j17  | Hammered copper cuff | 36
-j18  | Brass cone-hat ring | 29
-j19  | Brass Africa map ring | 25
-j20  | Brass cowrie ring | 23
-j21  | Brass concentric disc ring | 19
-j22  | Brass Adinkra symbol ring | 19
-j23  | Brass Gye Nyame ring | 31
-j24  | Brass ankh rings, pair | 68
-j25  | Braided leather and cowrie rings | 35
-j26  | Brass mask and band rings | 56
-j27  | Brass Adinkra cross ring | 54
-j28  | Gold-tone Adinkra ring | 33
-j29  | Sankofa brass pendant | 39
-j30  | Gye Nyame pendant necklace | 41
-j31  | Brass leaf necklace | 37
-j32  | Wooden bead bracelet | 17
-j33  | Leather cord anklet | 16
-j34  | Shell bead necklace | 34
-j35  | Beaded hair clips, set of 4 | 15
-j36  | Maasai beaded belt | 62
-j37  | Beaded keyring | 12
-j38  | Trade bead necklace | 60
-j39  | Brass bead drop earrings | 28
-j40  | Wide beaded cuff | 30
-j41  | Beaded bracelet trio | 26
-j42  | Bone bead choker | 33
-j43  | Cowrie hair accessories | 14
-j44  | Recycled brass ring | 27
-j45  | Beaded lariat necklace | 46
-j46  | Mud cloth print earrings | 21
-j47  | Beaded watch strap | 29
-j48  | Brass chain necklace | 48
-j49  | Stone pendant necklace | 45
-j50  | Beaded statement earrings | 32
 
-== KENTE & FABRICS ==
-f1   | Brown tunic with white symbol print | 95
-f2   | Adinkra print fabric, black | 48
-f3   | Kente cloth, golden diamond pattern | 36
-f4   | Kente cloth, multicolour zigzag | 120
-f5   | Kente cloth, red and green weave | 42
-f6   | Kente cloth, yellow and green zigzag | 34
-f7   | Kente cloth, blue and green strips | 38
-f8   | Kente cloth, gold and orange | 22
-f9   | Kente cloth, orange and green stripes | 30
-f10  | Kente cloth, gold and maroon | 85
-f11  | Kente cloth, turquoise | 32
-f12  | Kente fitted dress with black panel | 70
-f13  | Kente print mermaid dress | 45
-f14  | Kente print maxi skirt with headwrap | 39
-f15  | Kente print two-piece skirt set | 24
-f16  | Ankara floral maxi skirt | 40
-f17  | Ankara wide-leg trousers, blue horse print | 28
-f18  | Ankara maxi skirt, purple and green circles | 46
-f19  | Gold print wide-leg trousers | 58
-f20  | Ankara waistcoat and shorts set | 26
-f21  | Ankara floral halter top and shorts set | 32
-f22  | Kente print bikini and shorts set | 35
-f23  | Kente print crop top and flared skirt | 44
-f24  | Men's African print shirt, brown | 25
-f25  | Men's embroidered panel shirt, tan | 34
-f26  | Men's T-shirt with African print panel, black | 18
-f27  | Men's T-shirt with African print panel, navy | 90
-f28  | Mud cloth poncho, brown and cream | 110
-f29  | Mud cloth poncho, cream and mustard | 27
-f30  | Ankara face-cloth set | 16
-f31  | Indigo scarf | 29
-f32  | Kente strip bookmark set | 10
-f33  | Mud cloth tote bag | 38
-f34  | Ankara print shirt | 49
-f35  | Kente print dress | 78
-f36  | Ankara jumpsuit | 72
-f37  | Adire scarf | 31
-f38  | Kente clutch bag | 36
-f39  | Batik sarong | 26
-f40  | Ankara napkins, set of 4 | 21
-f41  | Mud cloth pillowcase pair | 44
-f42  | Kente throw blanket | 98
-f43  | Kitenge dress | 65
-f44  | Ankara pouch | 14
-f45  | Kente runner for chairs | 30
-f46  | Woven kente bag strap | 17
-f47  | Shweshwe skirt | 42
-f48  | Ankara kids outfit | 33
-f49  | Indigo wall panel | 76
-f50  | Mud cloth fabric, 2 yards | 52
+JEWELLERY
+  [x] j1.jpg  Cowrie shell ring  GH₵100
+  [x] j2.jpg  Ankh pendant necklace  GH₵300
+  [x] j3.jpg  Cowrie and silver-tone ring set  GH₵26
+  [x] j4.jpg  Mask Beaded necklace with brass pendant  GH₵490
+  [x] j5.jpg  Wooden bead necklace with carved figure  GH₵72
+  [x] j6.jpg  Carved mask pendant necklaces  GH₵18
+  [x] j7.jpg  Gold-tone ankh necklace  GH₵44
+  [x] j8.jpg  Adinkra brass rings  GH₵130
+  [x] j9.jpg  Cowrie shell strands  GH₵600
+  [x] j10.jpg  Cowrie and Adinkra drop earrings  GH₵250
+  [x] j11.jpg  Red bead and cowrie long necklace  GH₵200
+  [x] j12.jpg  Black bead necklace with carved mask pendant  GH₵520
+  [x] j13.jpg  Amber bead necklace with brass mask pendant  GH₵722
+  [x] j14.jpg  Black bead and cowrie choker  GH₵320
+  [x] j15.jpg  Cowrie shell collar necklace  GH₵27
+  [x] j16.jpg  Brass Adinkra rings, set of two  GH₵20
+  [x] j17.jpg  Brass crossed-serpent ring  GH₵36
+  [x] j18.jpg  Brass cone-hat ring  GH₵29
+  [x] j19.jpg  Brass Africa map ring  GH₵25
+  [x] j20.jpg  Brass cowrie ring  GH₵23
+  [x] j21.jpg  Brass concentric disc ring  GH₵19
+  [x] j22.jpg  Brass Adinkra symbol ring  GH₵19
+  [x] j23.jpg  Brass Gye Nyame ring  GH₵31
+  [x] j24.jpg  Brass ankh rings, pair  GH₵68
+  [x] j25.jpg  Braided leather and cowrie rings  GH₵35
+  [x] j26.jpg  Brass mask and band rings  GH₵56
+  [x] j27.jpg  Brass Adinkra cross ring  GH₵54
+  [x] j28.jpg  Gold-tone Adinkra ring  GH₵33
+  [x] j29.jpg  Brass spiral heart ring  GH₵39
+  [x] j30.jpg  Brass open heart ring  GH₵41
+  [x] j31.jpg  Brass Adinkra scroll ring  GH₵37
+  [x] j32.jpg  Brass Africa-shaped face pendant on cord  GH₵17
+  [ ] j33.jpg  Leather cord anklet  GH₵16
+  [ ] j34.jpg  Shell bead necklace  GH₵34
+  [ ] j35.jpg  Beaded hair clips, set of 4  GH₵15
+  [ ] j36.jpg  Maasai beaded belt  GH₵62
+  [ ] j37.jpg  Beaded keyring  GH₵12
+  [ ] j38.jpg  Trade bead necklace  GH₵60
+  [ ] j39.jpg  Brass bead drop earrings  GH₵28
+  [ ] j40.jpg  Wide beaded cuff  GH₵30
+  [ ] j41.jpg  Beaded bracelet trio  GH₵26
+  [ ] j42.jpg  Bone bead choker  GH₵33
+  [ ] j43.jpg  Cowrie hair accessories  GH₵14
+  [ ] j44.jpg  Recycled brass ring  GH₵27
+  [ ] j45.jpg  Beaded lariat necklace  GH₵46
+  [ ] j46.jpg  Mud cloth print earrings  GH₵21
+  [ ] j47.jpg  Beaded watch strap  GH₵29
+  [ ] j48.jpg  Brass chain necklace  GH₵48
+  [ ] j49.jpg  Stone pendant necklace  GH₵45
+  [ ] j50.jpg  Beaded statement earrings  GH₵32
 
-== AFRIKAN ARTEFACTS ==
-a1   | Carved wooden stool | 185
-a2   | Hand-woven storage basket | 64
-a3   | Raffia wall plate | 42
-a4   | Carved wooden mask | 140
-a5   | Akuaba fertility doll | 48
-a6   | Benin-style bronze plaque replica | 130
-a7   | Soapstone bowl | 35
-a8   | Djembe drum | 150
-a9   | Kalimba thumb piano | 28
-a10  | Wooden giraffe pair | 55
-a11  | Ebony elephant carving | 95
-a12  | Maasai shield wall decor | 120
-a13  | Calabash serving bowl | 40
-a14  | Bolga market basket | 46
-a15  | Zulu wire basket | 58
-a16  | Ethiopian coffee set | 88
-a17  | Carved wooden spoon set | 24
-a18  | Carved bowl, large | 52
-a19  | Wooden bead curtain | 34
-a20  | Woven fan | 15
-a21  | Ashanti-style stool, small | 110
-a22  | Carved walking stick | 65
-a23  | Soapstone animal figures, set of 3 | 32
-a24  | Mini djembe, decorative | 38
-a25  | Hand-carved chess set | 145
-a26  | Wooden serving tray | 44
-a27  | Wire art bicycle | 36
-a28  | Beaded calabash | 50
-a29  | Carved wooden bird | 30
-a30  | Hand-woven placemats, set of 4 | 33
-a31  | Banana fibre wall art | 60
-a32  | Raffia basket set of 3 | 70
-a33  | Painted gourd | 26
-a34  | Carved wooden door plaque | 84
-a35  | Tribal mask, small | 45
-a36  | Sisal storage bin | 39
-a37  | Carved wooden bowl with lid | 57
-a38  | Ostrich-egg style decor bowl | 62
-a39  | Wooden salad servers | 21
-a40  | Batik wall art | 75
-a41  | Carved coaster set | 19
-a42  | Dogon-style figure | 98
-a43  | Hand-woven bread basket | 27
-a44  | Carved wooden candle holder | 31
-a45  | Africa map wall carving | 68
-a46  | Beaded wooden animal | 24
-a47  | Handmade clay pot | 43
-a48  | Carved ebony mask | 105
-a49  | Woven laundry basket | 72
-a50  | Handcrafted drum stool | 79
+FABRICS
+  [x] f1.jpg  Brown tunic with white symbol print  GH₵95
+  [x] f2.jpg  Adinkra print fabric, black  GH₵48
+  [x] f3.jpg  Kente cloth, golden diamond pattern  GH₵36
+  [x] f4.jpg  Kente cloth, multicolour zigzag  GH₵120
+  [x] f5.jpg  Kente cloth, red and green weave  GH₵42
+  [x] f6.jpg  Kente cloth, yellow and green zigzag  GH₵34
+  [x] f7.jpg  Kente cloth, blue and green strips  GH₵38
+  [x] f8.jpg  Kente cloth, gold and orange  GH₵22
+  [x] f9.jpg  Kente cloth, orange and green stripes  GH₵30
+  [x] f10.jpg  Kente cloth, gold and maroon  GH₵85
+  [x] f11.jpg  Kente cloth, turquoise  GH₵32
+  [x] f12.jpg  Kente fitted dress with black panel  GH₵70
+  [x] f13.jpg  Kente print mermaid dress  GH₵45
+  [x] f14.jpg  Kente print maxi skirt with headwrap  GH₵39
+  [x] f15.jpg  Kente print two-piece skirt set  GH₵24
+  [x] f16.jpg  Ankara floral maxi skirt  GH₵40
+  [x] f17.jpg  Ankara wide-leg trousers, blue horse print  GH₵28
+  [x] f18.jpg  Ankara maxi skirt, purple and green circles  GH₵46
+  [x] f19.jpg  Gold print wide-leg trousers  GH₵58
+  [x] f20.jpg  Ankara waistcoat and shorts set  GH₵26
+  [x] f21.jpg  Ankara floral halter top and shorts set  GH₵32
+  [x] f22.jpg  Kente print bikini and shorts set  GH₵35
+  [x] f23.jpg  Kente print crop top and flared skirt  GH₵44
+  [x] f24.jpg  Men's African print shirt, brown  GH₵25
+  [x] f25.jpg  Men's embroidered panel shirt, tan  GH₵34
+  [x] f26.jpg  Men's T-shirt with African print panel, black  GH₵18
+  [x] f27.jpg  Men's T-shirt with African print panel, navy  GH₵90
+  [x] f28.jpg  Mud cloth poncho, brown and cream  GH₵110
+  [x] f29.jpg  Mud cloth poncho, cream and mustard  GH₵27
+  [ ] f30.jpg  Ankara face-cloth set  GH₵16
+  [ ] f31.jpg  Indigo scarf  GH₵29
+  [ ] f32.jpg  Kente strip bookmark set  GH₵10
+  [ ] f33.jpg  Mud cloth tote bag  GH₵38
+  [ ] f34.jpg  Ankara print shirt  GH₵49
+  [ ] f35.jpg  Kente print dress  GH₵78
+  [ ] f36.jpg  Ankara jumpsuit  GH₵72
+  [ ] f37.jpg  Adire scarf  GH₵31
+  [ ] f38.jpg  Kente clutch bag  GH₵36
+  [ ] f39.jpg  Batik sarong  GH₵26
+  [ ] f40.jpg  Ankara napkins, set of 4  GH₵21
+  [ ] f41.jpg  Mud cloth pillowcase pair  GH₵44
+  [ ] f42.jpg  Kente throw blanket  GH₵98
+  [ ] f43.jpg  Kitenge dress  GH₵65
+  [ ] f44.jpg  Ankara pouch  GH₵14
+  [ ] f45.jpg  Kente runner for chairs  GH₵30
+  [ ] f46.jpg  Woven kente bag strap  GH₵17
+  [ ] f47.jpg  Shweshwe skirt  GH₵42
+  [ ] f48.jpg  Ankara kids outfit  GH₵33
+  [ ] f49.jpg  Indigo wall panel  GH₵76
+  [ ] f50.jpg  Mud cloth fabric, 2 yards  GH₵52
 
-== ACCESSORIES & FOOTWEAR ==
-s1   | Beaded leather sandals with cowrie shells | 45
-s2   | Beaded leather thong sandals, multicolour | 58
-s3   | Gold-embellished leather slippers, Gye Nyame | 48
-s4   | Gold-disc embellished sandals | 55
-s5   | Royal blue slippers with Adinkra emblems | 32
-s6   | Mustard suede slippers with beaded toe knob | 30
-s7   | Red leather slippers with Adinkra detail | 24
-s8   | Brown slippers with orange beaded strap | 55
-s9   | Blue slippers with Gye Nyame emblem | 40
-s10  | Black leather slippers with gold studs | 18
-s11  | Ornate ceremonial slippers with gold detail | 52
-s13  | Black velvet cap with gold ornaments | 64
-s14  | Black velvet cap with gold elephant and mask motifs | 46
-s15  | Gold ceremonial crown | 44
-s16  | Black velvet conical cap with gold discs | 68
-s17  | Woven hat with red leather and cowrie shells | 42
-s18  | Red leather and raffia conical hat | 20
-s19  | Cowrie shell headpiece with beaded tassels | 36
-s20  | Cowrie shell ear cuff | 40
-s21  | Black velvet headband with gold Adinkra symbols | 20
-s22  | Ankara headwrap | 22
-s23  | Beaded fascinator hat | 35
-s24  | Kente flat cap | 28
-s25  | Straw sun visor | 18
-s26  | Beaded crossbody bag | 60
-s27  | Kente print backpack | 58
-s28  | Ankara drawstring bag | 26
-s29  | Leather satchel with kente panel | 85
-s30  | Raffia basket bag | 45
-s31  | Beaded coin purse | 16
-s32  | Ankara wallet | 22
-s33  | Kente laptop sleeve | 34
-s34  | Beaded phone pouch | 24
-s35  | Mud cloth tote bag | 38
-s36  | Kente bow tie and pocket square set | 32
-s37  | Ankara necktie | 20
-s38  | Beaded bracelet watch strap | 26
-s39  | Kente suspenders | 30
-s40  | Leather belt with brass buckle | 35
-s41  | Kente print scarf, silk feel | 36
-s42  | Beaded sunglasses chain | 15
-s43  | Ankara hair scrunchies, set of 3 | 12
-s44  | Beaded hair ties, set of 5 | 14
-s45  | Wooden hair comb, carved | 16
-s46  | Beaded keyring | 12
-s47  | Leather passport cover | 25
-s48  | Kente luggage tag | 10
-s49  | Beaded umbrella handle charm | 14
-s50  | Ankara face mask, set of 3 | 15
+ARTEFACTS
+  [ ] a1.jpg  Carved wooden stool  GH₵185
+  [ ] a2.jpg  Hand-woven storage basket  GH₵64
+  [ ] a3.jpg  Raffia wall plate  GH₵42
+  [ ] a4.jpg  Carved wooden mask  GH₵140
+  [ ] a5.jpg  Akuaba fertility doll  GH₵48
+  [ ] a6.jpg  Benin-style bronze plaque replica  GH₵130
+  [ ] a7.jpg  Soapstone bowl  GH₵35
+  [ ] a8.jpg  Djembe drum  GH₵150
+  [ ] a9.jpg  Kalimba thumb piano  GH₵28
+  [ ] a10.jpg  Wooden giraffe pair  GH₵55
+  [ ] a11.jpg  Ebony elephant carving  GH₵95
+  [ ] a12.jpg  Maasai shield wall decor  GH₵120
+  [ ] a13.jpg  Calabash serving bowl  GH₵40
+  [ ] a14.jpg  Bolga market basket  GH₵46
+  [ ] a15.jpg  Zulu wire basket  GH₵58
+  [ ] a16.jpg  Ethiopian coffee set  GH₵88
+  [ ] a17.jpg  Carved wooden spoon set  GH₵24
+  [ ] a18.jpg  Carved bowl, large  GH₵52
+  [ ] a19.jpg  Wooden bead curtain  GH₵34
+  [ ] a20.jpg  Woven fan  GH₵15
+  [ ] a21.jpg  Ashanti-style stool, small  GH₵110
+  [ ] a22.jpg  Carved walking stick  GH₵65
+  [ ] a23.jpg  Soapstone animal figures, set of 3  GH₵32
+  [ ] a24.jpg  Mini djembe, decorative  GH₵38
+  [ ] a25.jpg  Hand-carved chess set  GH₵145
+  [ ] a26.jpg  Wooden serving tray  GH₵44
+  [ ] a27.jpg  Wire art bicycle  GH₵36
+  [ ] a28.jpg  Beaded calabash  GH₵50
+  [ ] a29.jpg  Carved wooden bird  GH₵30
+  [ ] a30.jpg  Hand-woven placemats, set of 4  GH₵33
+  [ ] a31.jpg  Banana fibre wall art  GH₵60
+  [ ] a32.jpg  Raffia basket set of 3  GH₵70
+  [ ] a33.jpg  Painted gourd  GH₵26
+  [ ] a34.jpg  Carved wooden door plaque  GH₵84
+  [ ] a35.jpg  Tribal mask, small  GH₵45
+  [ ] a36.jpg  Sisal storage bin  GH₵39
+  [ ] a37.jpg  Carved wooden bowl with lid  GH₵57
+  [ ] a38.jpg  Ostrich-egg style decor bowl  GH₵62
+  [ ] a39.jpg  Wooden salad servers  GH₵21
+  [ ] a40.jpg  Batik wall art  GH₵75
+  [ ] a41.jpg  Carved coaster set  GH₵19
+  [ ] a42.jpg  Dogon-style figure  GH₵98
+  [ ] a43.jpg  Hand-woven bread basket  GH₵27
+  [ ] a44.jpg  Carved wooden candle holder  GH₵31
+  [ ] a45.jpg  Africa map wall carving  GH₵68
+  [ ] a46.jpg  Beaded wooden animal  GH₵24
+  [ ] a47.jpg  Handmade clay pot  GH₵43
+  [ ] a48.jpg  Carved ebony mask  GH₵105
+  [ ] a49.jpg  Woven laundry basket  GH₵72
+  [ ] a50.jpg  Handcrafted drum stool  GH₵79
+
+ACCESSORIES
+  [x] s1.jpg  Beaded leather sandals with cowrie shells  GH₵45
+  [x] s2.jpg  Beaded leather thong sandals, multicolour  GH₵58
+  [x] s3.jpg  Gold-embellished leather slippers, Gye Nyame  GH₵48
+  [x] s4.jpg  Gold-disc embellished sandals  GH₵55
+  [x] s5.jpg  Royal blue slippers with Adinkra emblems  GH₵32
+  [x] s6.jpg  Mustard suede slippers with beaded toe knob  GH₵30
+  [x] s7.jpg  Red leather slippers with Adinkra detail  GH₵24
+  [x] s8.jpg  Brown slippers with orange beaded strap  GH₵55
+  [x] s9.jpg  Blue slippers with Gye Nyame emblem  GH₵40
+  [x] s10.jpg  Black leather slippers with gold studs  GH₵18
+  [x] s11.jpg  Ornate ceremonial slippers with gold detail  GH₵52
+  [x] s13.jpg  Black velvet cap with gold ornaments  GH₵64
+  [x] s14.jpg  Black velvet cap with gold elephant and mask motifs  GH₵46
+  [x] s15.jpg  Gold ceremonial crown  GH₵44
+  [x] s16.jpg  Black velvet conical cap with gold discs  GH₵68
+  [x] s17.jpg  Woven hat with red leather and cowrie shells  GH₵42
+  [x] s18.jpg  Red leather and raffia conical hat  GH₵20
+  [x] s19.jpg  Cowrie shell headpiece with beaded tassels  GH₵36
+  [x] s20.jpg  Cowrie shell ear cuff  GH₵40
+  [x] s21.jpg  Black velvet headband with gold Adinkra symbols  GH₵20
+  [ ] s22.jpg  Ankara headwrap  GH₵22
+  [ ] s23.jpg  Beaded fascinator hat  GH₵35
+  [ ] s24.jpg  Kente flat cap  GH₵28
+  [ ] s25.jpg  Straw sun visor  GH₵18
+  [ ] s26.jpg  Beaded crossbody bag  GH₵60
+  [ ] s27.jpg  Kente print backpack  GH₵58
+  [ ] s28.jpg  Ankara drawstring bag  GH₵26
+  [ ] s29.jpg  Leather satchel with kente panel  GH₵85
+  [ ] s30.jpg  Raffia basket bag  GH₵45
+  [ ] s31.jpg  Beaded coin purse  GH₵16
+  [ ] s32.jpg  Ankara wallet  GH₵22
+  [ ] s33.jpg  Kente laptop sleeve  GH₵34
+  [ ] s34.jpg  Beaded phone pouch  GH₵24
+  [ ] s35.jpg  Mud cloth tote bag  GH₵38
+  [ ] s36.jpg  Kente bow tie and pocket square set  GH₵32
+  [ ] s37.jpg  Ankara necktie  GH₵20
+  [ ] s38.jpg  Beaded bracelet watch strap  GH₵26
+  [ ] s39.jpg  Kente suspenders  GH₵30
+  [ ] s40.jpg  Leather belt with brass buckle  GH₵35
+  [ ] s41.jpg  Kente print scarf, silk feel  GH₵36
+  [ ] s42.jpg  Beaded sunglasses chain  GH₵15
+  [ ] s43.jpg  Ankara hair scrunchies, set of 3  GH₵12
+  [ ] s44.jpg  Beaded hair ties, set of 5  GH₵14
+  [ ] s45.jpg  Wooden hair comb, carved  GH₵16
+  [ ] s46.jpg  Beaded keyring  GH₵12
+  [ ] s47.jpg  Leather passport cover  GH₵25
+  [ ] s48.jpg  Kente luggage tag  GH₵10
+  [ ] s49.jpg  Beaded umbrella handle charm  GH₵14
+  [ ] s50.jpg  Ankara face mask, set of 3  GH₵15

@@ -60,11 +60,9 @@ The website cannot email you orders by itself, so use Paystack's own alerts:
 3. The customer is also shown a button to send you the full order on WhatsApp, with their payment reference. Check WhatsApp as well.
 4. Always compare the amount paid with the price you expect before sending the goods.
 
-## Paying in US dollars
-1. Ask Paystack to enable USD payments on your account (check your dashboard settings or ask Paystack support). Without this, dollar payments will fail.
-2. In js/config.js set `usd: { enabled: true, rate: 15 }`, where `rate` is how many GH₵ equal 1 US dollar. Use today's real rate and update it when the cedi moves.
-3. A small GHS / USD button then appears at the top of every page. Prices, delivery and the total convert automatically, and you still see the GH₵ total in the payment details.
-4. Do a small test payment in USD first.
+## Customers abroad and US dollars
+- **Paystack Ghana always charges and pays you in cedis (GH₵).** US-dollar payments are only offered to businesses in Nigeria and Kenya. Customers abroad can still pay with their Visa or Mastercard if **international payments** are switched on for your account: open your Paystack dashboard, go to Settings, then Preferences, and look for "Accept international payments" (request it there if the box is not ticked). Their bank converts the cedi amount to their own currency.
+- The optional **GHS / USD button** on the site only shows *approximate* dollar prices so overseas visitors understand the price. It is hidden until you set `usd: { enabled: true, rate: … }` in js/config.js, where `rate` is how many GH₵ equal 1 US dollar. At checkout the customer is always charged in GH₵ and the page says so.
 
 ## Extra photos for a product
 Name more photos `j1-2.jpg`, `j1-3.jpg`, `j1-4.jpg`, `j1-5.jpg` (the same code, then a dash and 2 to 5) and upload them to the images folder. They appear as small pictures under the big photo in Quick view.

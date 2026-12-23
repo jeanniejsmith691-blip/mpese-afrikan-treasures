@@ -6,7 +6,7 @@ let cur="GHS";try{cur=localStorage.getItem("mpese-cur")||"GHS"}catch(e){}
 if(!usdOn)cur="GHS";
 const num=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
 const moneyGHS=n=>C.currency+num(n);
-const money=n=>cur==="USD"?"$"+num(n/C.usd.rate):moneyGHS(n);
+const money=n=>cur==="USD"?"≈$"+num(n/C.usd.rate):moneyGHS(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const prod=id=>P.find(p=>p.id===id);
 
@@ -206,7 +206,7 @@ function renderCart(){
   $("#cartFoot").style.display=keys.length?"":"none";
   if(!keys.length)$("#co").classList.remove("on");
   $("#checkoutBtn").style.display=keys.length&&!$("#co").classList.contains("on")?"":"none";
-  $("#payNote").textContent=C.shipping;
+  $("#payNote").textContent=C.shipping+(cur==="USD"?` Dollar prices are approximate. You are charged in cedis (${moneyGHS(total())}) and your bank converts it.`:"");
 }
 function openCart(){$("#drawer").classList.add("on");$("#veil").classList.add("on")}
 function closeCart(){$("#drawer").classList.remove("on");$("#veil").classList.remove("on")}
@@ -238,8 +238,8 @@ if($("#closeCart")){
       if(areas().length&&!area()){out.innerHTML=`<p class="small warn">Please choose a delivery area first.</p>`;return}
       if(quoted()){out.innerHTML=`<p class="small warn">Delivery outside Ghana is quoted on WhatsApp. Please send your order on WhatsApp and we will confirm the total.</p>`;return}
       if(!window.PaystackPop){out.innerHTML=`<p class="small warn">Payment is still loading or is blocked. Please try again, or send the order on WhatsApp.</p>`;return}
-      const usd=cur==="USD";
-      const amount=Math.round((usd?total()/C.usd.rate:total())*100);if(amount<=0)return;
+      const usd=false; /* Ghana Paystack accounts are always charged in GHS; dollar prices are display only */
+      const amount=Math.round(total()*100);if(amount<=0)return;
       const items=Object.keys(cart).map(k=>`${cart[k]} x ${label(k)}`).join("; ")+(area()?`; Delivery: ${area().name}`:"");
       const h=PaystackPop.setup({
         key:C.paystackKey,email:email,amount:amount,currency:usd?"USD":(C.paystackCurrency||"GHS"),

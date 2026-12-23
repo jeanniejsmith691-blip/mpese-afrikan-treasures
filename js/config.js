@@ -27,9 +27,10 @@ window.CONFIG = {
   reviews: [],
   // Optional: Google Analytics ID (looks like G-XXXXXXXXXX). Leave "" to switch analytics off.
   gaId: "",
-  // Optional: let overseas customers see prices and pay in US dollars.
-  // 1) Ask Paystack to enable USD payments on your account. 2) Set enabled:true. 3) Set rate = how many GH₵ equal 1 US dollar.
-  // Update the rate whenever the cedi moves. While enabled is false the currency switch stays hidden.
+  // Optional: show overseas customers approximate prices in US dollars (display only).
+  // Paystack Ghana accounts always charge and pay you in GH₵. The customer's bank converts the cedis amount.
+  // To use it: set enabled:true and rate = how many GH₵ equal 1 US dollar (update when the cedi moves).
+  // While enabled is false the currency switch stays hidden.
   usd: { enabled: false, rate: 0 },
   // Optional: link to your WhatsApp Channel (https://whatsapp.com/channel/...) for new-arrival updates.
   // Leave "" and customers will message you to be added to your broadcast list instead.
