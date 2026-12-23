@@ -433,3 +433,12 @@ body.noscroll{overflow:hidden}
 .drawer .sum.sm{font-size:.9rem;color:var(--mute)}
 #oArea{width:100%}
 @media(max-width:680px){.qvgrid{grid-template-columns:1fr}.qvbox{padding:18px}}
+
+/* ===== about: founder portrait ===== */
+.founder{display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:56px;align-items:center;max-width:1000px;margin:10px auto 30px;padding:0 24px}
+.fphoto{margin:0;position:relative}
+.fphoto img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
+.fphoto::before{content:"";position:absolute;inset:14px -14px -14px 14px;border:1px solid var(--gold);z-index:-1}
+.fphoto figcaption{margin-top:18px;text-align:center;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.ftext p{margin:0 0 18px}
+@media(max-width:760px){.founder{grid-template-columns:1fr;gap:36px}.fphoto{max-width:340px;margin:0 auto}.fphoto::before{inset:10px -8px -10px 8px}}
