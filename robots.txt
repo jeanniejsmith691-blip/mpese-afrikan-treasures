@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeanniejsmith691-blip.github.io/mpese-afrikan-treasures/sitemap.xml

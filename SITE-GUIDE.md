@@ -41,3 +41,14 @@ Customers add items to the cart and tap **Order on WhatsApp**. The order is writ
 - **Quick view**: tap a photo or name. Shoes, rings and clothes ask for a size automatically. Add `sizes:["S","M"]` or `desc:"..."` to a product line to customise.
 - **Badges**: add `badge:"new"`, `badge:"sale"` (with `oldPrice:150`) or `badge:"sold"` to a product line in js/products.js.
 - **Delivery fees**: edit the `delivery` list in js/config.js (fees are samples). `fee:null` means you quote it on WhatsApp.
+
+## Getting found on Google
+1. **Google Business Profile** (free, most important for local search): go to business.google.com, add "Mpese African Treasures", choose a shop category, add your address, phone +233 59 782 2617, hours (every day 9am to 8:30pm), photos and your website link. Google will ask you to verify (usually a postcard, call or video).
+2. **Search Console** (free): go to search.google.com/search-console, add your website address, verify it, then submit `sitemap.xml`. The site already publishes a sitemap, `robots.txt` and shop details for Google.
+3. **Visitor statistics** (optional): create a Google Analytics account, copy the ID that looks like `G-XXXXXXXXXX`, and paste it in `gaId` in js/config.js.
+
+## Customer reviews
+Add real reviews (with the customer's permission) to the `reviews` list in js/config.js. The "What our customers say" section on the Home page appears automatically once there is at least one.
+
+## Delivery, returns and privacy page
+policies.html holds your delivery, returns (7 days, 48 hours for damaged items) and privacy text. Check it matches how you really work, and tell me if you want any rule changed.

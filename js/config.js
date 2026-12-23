@@ -6,7 +6,7 @@ window.CONFIG = {
   email: "kofimpese8@gmail.com",
   phone: "+233 59 782 2617",
   address: "Your shop address here",
-  hours: "Mon to Sat, 9am to 6pm",
+  hours: "Every day, 9am to 8:30pm",
   imageExt: "jpg",       // photos in the images/ folder named by product code, e.g. images/j1.jpg
   instagram: "",         // full link, optional
   facebook: "",          // full link, optional
@@ -21,5 +21,11 @@ window.CONFIG = {
     {name:"Other regions in Ghana", fee:60},
     {name:"Outside Ghana (we quote you on WhatsApp)", fee:null}
   ],
+  // Customer reviews shown on the Home page. Only add REAL reviews from real customers (with their permission).
+  // The section stays hidden while this list is empty. Example line:
+  //   {name:"Ama K.", place:"Accra", text:"The kente is beautiful and arrived fast."},
+  reviews: [],
+  // Optional: Google Analytics ID (looks like G-XXXXXXXXXX). Leave "" to switch analytics off.
+  gaId: "",
   shipping: "Delivery cost and time are confirmed with you on WhatsApp before you pay."
 };

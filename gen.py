@@ -3,6 +3,14 @@
 import os
 OUT = os.path.dirname(os.path.abspath(__file__))
 SHOP = "Mpese African Treasures"
+SITE_URL = "https://jeanniejsmith691-blip.github.io/mpese-afrikan-treasures/"
+import json
+LD = json.dumps({"@context":"https://schema.org","@type":"Store","name":SHOP,"alternateName":"Mpɛsɛ Afrikan Treasures",
+  "url":SITE_URL,"image":SITE_URL+"images/j1.jpg","telephone":"+233597822617","email":"kofimpese8@gmail.com",
+  "description":"Handcrafted African jewellery, kente and fabrics, artefacts, accessories and footwear.",
+  "priceRange":"GH₵","currenciesAccepted":"GHS","paymentAccepted":"Credit card, Mobile money",
+  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"09:00","closes":"20:30"}],
+  "areaServed":"GH"}, ensure_ascii=False)
 
 NAV = [("index.html","Home"),("shop.html","Shop"),("jewellery.html","Jewellery"),
        ("kente-fabrics.html","Kente &amp; Fabrics"),("artefacts.html","Artefacts"),
@@ -21,6 +29,12 @@ def page(fname, title, desc, body):
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{SHOP}">
+<meta property="og:image" content="{SITE_URL}images/j1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{SITE_URL}{fname if fname!='index.html' else ''}">
+<script type="application/ld+json">{LD}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -50,7 +64,7 @@ def page(fname, title, desc, body):
   <div class="in">
     <div><h4>{SHOP}</h4><p>Handcrafted jewellery, kente and fabrics, and artefacts from across Africa.</p></div>
     <div><h4>Shop</h4>{foot_links}</div>
-    <div><h4>Contact</h4><a href="contact.html">Contact us</a><a href="#" data-wa="Hello {SHOP}, I have a question.">WhatsApp us</a><a href="about.html">About us</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact us</a><a href="#" data-wa="Hello {SHOP}, I have a question.">WhatsApp us</a><a href="about.html">About us</a><a href="policies.html">Delivery, returns &amp; privacy</a></div>
   </div>
   <div class="copy">© <span data-year></span> {SHOP}. All rights reserved.</div>
 </footer>
@@ -125,6 +139,7 @@ HOME = f'''
     <div><b>2</b><h3>Pay online</h3><p>Open your cart, tap Checkout, choose your delivery area, then tap Pay now to pay by card or mobile money.</p></div>
     <div><b>3</b><h3>We deliver</h3><p>Once your payment is received, we confirm your order and arrange delivery. Prefer to chat first? You can also send your order on WhatsApp.</p></div>
   </div>
+  <div id="reviews" class="reviews" style="display:none"></div>
 </div>
 
 <section class="story">
@@ -199,6 +214,34 @@ CONTACT = page("contact.html", f"Contact us | {SHOP}", f"Contact {SHOP} or order
   </form>
 </section>''')
 
+POLICIES = page("policies.html", f"Delivery, returns and privacy | {SHOP}", "Delivery, returns, payment and privacy information for Mpese Afrikan Treasures.", '''
+<div class="pagehead"><div class="crumbs"><a href="index.html">Home</a> / Delivery, returns &amp; privacy</div><h1>Delivery, returns &amp; privacy</h1><p>Clear and simple, so you can shop with confidence.</p></div>
+<div class="prose">
+  <h2>Opening hours</h2>
+  <p>We are open every day, 9am to 8:30pm.</p>
+  <h2>Payment</h2>
+  <p>You can pay online by card or mobile money. Payments are processed securely by Paystack. We never see or store your card or mobile money details. You can also send your order on WhatsApp and arrange payment with us directly.</p>
+  <h2>Delivery</h2>
+  <ul class="pillars">
+    <li><b>Choose your area</b> at checkout: pick up in shop, Accra, Kumasi, other regions in Ghana, or outside Ghana.</li>
+    <li><b>Delivery fee</b> is shown in your cart before you pay. Delivery outside Ghana is quoted on WhatsApp.</li>
+    <li><b>Delivery time</b> is confirmed with you once your order is received.</li>
+    <li><b>Please check your address and phone number</b> so our rider can reach you.</li>
+  </ul>
+  <h2>Returns and exchanges</h2>
+  <ul class="pillars">
+    <li><b>Wrong or damaged item:</b> message us on WhatsApp within 48 hours of receiving your order, with photos, and we will make it right.</li>
+    <li><b>Change of mind or wrong size:</b> contact us within 7 days. Items must be unused and in their original condition. The customer pays the return delivery.</li>
+    <li><b>Made-to-order or altered items</b> cannot be returned.</li>
+    <li>Because our pieces are handmade, small differences in colour, pattern and size are normal and are part of their character.</li>
+  </ul>
+  <h2>Privacy</h2>
+  <p>When you order, we collect your name, phone number, email and delivery address. We use them only to process and deliver your order and to contact you about it. We do not sell your details to anyone.</p>
+  <p>Payments are handled by Paystack. Your cart is kept in your own browser so it is still there when you come back. If analytics is switched on, we use anonymous visit statistics to understand which pages are popular.</p>
+  <p>To ask us to correct or delete your details, message us on WhatsApp or by email.</p>
+  <p style="margin-top:30px"><a class="btn wa" href="#" data-wa="Hello Mpese African Treasures, I have a question about delivery or returns.">Ask us on WhatsApp</a></p>
+</div>''')
+
 pages = {
   "index.html": page("index.html", f"{SHOP} | African jewellery, kente and artefacts", f"{SHOP}: handcrafted jewellery, kente and fabrics, and African artefacts. Pay securely by card or mobile money.", HOME),
   "shop.html": SHOP_PAGE,
@@ -208,9 +251,16 @@ pages = {
   "accessories.html": catpage("accessories.html","accessories","Accessories & Footwear","Beaded slippers, sandals, hats and bags."),
   "about.html": ABOUT,
   "contact.html": CONTACT,
+  "policies.html": POLICIES,
 }
 for name, html in pages.items():
     import time
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(html.replace("@@V@@", str(int(time.time()))))
+import datetime
+with open(os.path.join(OUT,"sitemap.xml"),"w") as f:
+    d=datetime.date.today().isoformat()
+    f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"".join(f"<url><loc>{SITE_URL}{'' if n=='index.html' else n}</loc><lastmod>{d}</lastmod></url>\n" for n in pages)+'</urlset>\n')
+with open(os.path.join(OUT,"robots.txt"),"w") as f:
+    f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n")
 print("wrote", len(pages), "pages")

@@ -261,6 +261,18 @@ if(fp&&!reduce&&matchMedia("(hover:hover)").matches){
   box.addEventListener("pointermove",e=>{const r=fp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fp.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
   box.addEventListener("pointerleave",()=>{fp.style.transform=""});
 }
+/* customer reviews (only real ones from config.js) */
+const rv=$("#reviews");
+if(rv&&Array.isArray(C.reviews)&&C.reviews.length){
+  rv.style.display="";
+  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div><div class="rgrid">${C.reviews.map(r=>`<blockquote class="rcard"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  reveal(rv);
+}
+/* optional Google Analytics */
+if(C.gaId&&/^G-[A-Z0-9]+$/.test(C.gaId)){
+  const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+C.gaId;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",C.gaId);
+}
 /* menu */
 const bg=$("#burger"),nav=$("#nav");
 if(bg)bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};
