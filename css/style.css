@@ -462,3 +462,9 @@ body.noscroll{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.fphoto,.fphoto .pic img,.fphoto .pic::after,.fphoto::before,.fphoto figcaption,.fphoto figcaption::before,.fphoto figcaption::after{animation:none!important}}
 /* founder photo: no gold border */
 .fphoto::before{display:none!important}
+/* no gold outline on product photos */
+.card .art{outline:0!important}
+/* founder photo in a classic picture frame */
+.fphoto .pic{padding:0;background:#fff;border:14px solid #2a1c12;outline:1px solid #4a3426;outline-offset:-14px;box-shadow:inset 0 0 0 10px #f8f3ea,inset 0 0 0 11px rgba(0,0,0,.18),0 26px 50px -20px rgba(0,0,0,.6),0 2px 0 rgba(255,255,255,.08)}
+.fphoto .pic img{position:relative;border:0}
+.fphoto .pic::before{content:"";position:absolute;inset:0;z-index:2;border:10px solid #f8f3ea;pointer-events:none;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
