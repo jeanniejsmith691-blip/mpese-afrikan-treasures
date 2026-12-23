@@ -52,3 +52,27 @@ Add real reviews (with the customer's permission) to the `reviews` list in js/co
 
 ## Delivery, returns and privacy page
 policies.html holds your delivery, returns (7 days, 48 hours for damaged items) and privacy text. Check it matches how you really work, and tell me if you want any rule changed.
+
+## Getting alerted when someone pays (Paystack)
+The website cannot email you orders by itself, so use Paystack's own alerts:
+1. Log in to your Paystack dashboard and open **Settings**. Find the notification options and turn on email (and SMS if offered) for successful payments. Menu names can differ slightly, so look for "Notifications".
+2. After each alert, open the payment under **Transactions**. The customer's name, phone, address, the items (with size and notes), the delivery area and the total in GH₵ are saved in the transaction details (custom fields).
+3. The customer is also shown a button to send you the full order on WhatsApp, with their payment reference. Check WhatsApp as well.
+4. Always compare the amount paid with the price you expect before sending the goods.
+
+## Paying in US dollars
+1. Ask Paystack to enable USD payments on your account (check your dashboard settings or ask Paystack support). Without this, dollar payments will fail.
+2. In js/config.js set `usd: { enabled: true, rate: 15 }`, where `rate` is how many GH₵ equal 1 US dollar. Use today's real rate and update it when the cedi moves.
+3. A small GHS / USD button then appears at the top of every page. Prices, delivery and the total convert automatically, and you still see the GH₵ total in the payment details.
+4. Do a small test payment in USD first.
+
+## Extra photos for a product
+Name more photos `j1-2.jpg`, `j1-3.jpg`, `j1-4.jpg`, `j1-5.jpg` (the same code, then a dash and 2 to 5) and upload them to the images folder. They appear as small pictures under the big photo in Quick view.
+
+## Size guide
+Quick view shows a "Size guide" link for shoes, rings and clothes. The charts are general guides in js/app.js (search for GUIDES). Tell me if your pieces run differently and I will change them.
+
+## Saved items, custom orders and WhatsApp updates
+- The heart on each product saves it in the customer's own browser. The heart at the top of the page opens their saved items.
+- "Request a custom order" opens WhatsApp with a form-style message (item, size, colour, event date, city).
+- "Join our WhatsApp updates" sends you a message from people who want new-arrival news. Add them to a WhatsApp Broadcast list. If you create a WhatsApp Channel, paste its link in `whatsappChannel` in js/config.js and the button will open the Channel instead.

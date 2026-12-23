@@ -477,3 +477,41 @@ body.noscroll{overflow:hidden}
 .rcard p{font-family:'Cormorant Garamond',serif;font-size:1.3rem;line-height:1.45;margin:0 0 16px;color:var(--ink)}
 .rcard p::before{content:"“";color:var(--gold);font-size:2.2rem;line-height:0;vertical-align:-.45em;margin-right:4px}
 .rcard footer{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+
+/* ===== wishlist, currency, gallery, size guide, bands ===== */
+.curbtn{background:none;border:1px solid rgba(201,164,92,.6);color:var(--gold2);padding:8px 10px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.curbtn:hover{background:var(--gold);color:var(--espresso)}
+.wishlink{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;color:var(--gold2);text-decoration:none}
+.wishlink:hover{color:#fff}
+.wishcount{position:absolute;top:0;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--gold);color:var(--espresso);font-size:.62rem;display:inline-flex;align-items:center;justify-content:center}
+.card{position:relative}
+.heart{position:absolute;top:10px;right:10px;z-index:3;width:36px;height:36px;border-radius:50%;border:0;background:rgba(248,243,234,.92);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .2s,color .2s;padding:0}
+.heart:hover{transform:scale(1.1)}
+.heart.on{color:#b3261e}.heart.on svg{fill:currentColor}
+.qvleft{display:grid;gap:10px;align-content:start}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs:empty{display:none}
+.thumbs button{width:62px;height:62px;padding:0;border:1px solid var(--line);background:var(--card);opacity:.7;overflow:hidden}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.linkbtn{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font-size:inherit;letter-spacing:0;text-transform:none;margin-left:8px;cursor:pointer}
+.linkbtn.center{display:block;text-align:center;margin:4px 0 0;font-size:.85rem;color:var(--mute)}
+.qvinfo .lab .linkbtn{font-size:.8rem}
+.guide{border:1px solid var(--line);padding:14px 16px;background:#fff}
+.guide[hidden]{display:none}
+.guide h4{margin:0 0 8px;font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600}
+.guide table{width:100%;border-collapse:collapse;font-size:.85rem}
+.guide th,.guide td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+.guide th{font-weight:500;color:var(--mute);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.guide .small{margin:10px 0 0;color:var(--mute)}
+.bands{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:80px}
+.band{border:1px solid var(--line);background:#fff;padding:34px 30px;text-align:center;display:grid;gap:14px;justify-items:center;align-content:start}
+.band h2{font-size:1.9rem;margin:0}
+.band p{margin:0;color:var(--mute);max-width:34ch}
+.band.custom{background:var(--forest);border-color:rgba(201,164,92,.4)}
+.band.custom h2{color:#f6edd9}.band.custom p{color:#cbbf9f}
+.wrap>.band{margin-top:70px}
+@media(max-width:800px){.bands{grid-template-columns:1fr;margin-top:60px}}
+@media(max-width:560px){.curbtn{padding:7px 8px;font-size:.62rem}.wishlink{width:32px}.right{gap:4px}}
+@media(max-width:560px){.top .in{gap:6px}.logo .wm b{font-size:1.05rem}.logo .mark{width:32px;height:32px}.curbtn{padding:6px 7px}}
+@media(max-width:560px){.cartbtn{padding:7px 9px;gap:6px}.burger{padding:4px 2px}.top .in{padding-left:14px;padding-right:14px}}

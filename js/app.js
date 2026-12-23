@@ -1,7 +1,12 @@
 (function(){
 const C=window.CONFIG,P=window.PRODUCTS,CATS=window.CATEGORIES;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const money=n=>C.currency+(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
+const usdOn=!!(C.usd&&C.usd.enabled&&C.usd.rate>0);
+let cur="GHS";try{cur=localStorage.getItem("mpese-cur")||"GHS"}catch(e){}
+if(!usdOn)cur="GHS";
+const num=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,"");
+const moneyGHS=n=>C.currency+num(n);
+const money=n=>cur==="USD"?"$"+num(n/C.usd.rate):moneyGHS(n);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const prod=id=>P.find(p=>p.id===id);
 
@@ -69,6 +74,32 @@ $$("[data-wa]").forEach(a=>{
   if(l){a.href=l;a.target="_blank";a.rel="noopener"}else{a.href="contact.html#setup";}
 });
 
+/* currency switch */
+const cb=$("#curBtn");
+if(cb&&usdOn){
+  cb.style.display="";cb.textContent=cur==="USD"?"USD":"GHS";cb.title="Switch currency";
+  cb.onclick=()=>{try{localStorage.setItem("mpese-cur",cur==="USD"?"GHS":"USD")}catch(e){}location.reload()};
+}
+/* join updates */
+$$("[data-join]").forEach(a=>{
+  if(C.whatsappChannel){a.href=C.whatsappChannel;a.target="_blank";a.rel="noopener"}
+  else{const l=waLink(`Hello ${C.shopName}, please add me to your new-arrivals updates.`);if(l){a.href=l;a.target="_blank";a.rel="noopener"}else a.href="contact.html"}
+});
+/* wishlist */
+let wish=new Set();
+try{wish=new Set(JSON.parse(localStorage.getItem("mpese-wish")||"[]"))}catch(e){}
+const HEART='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.2C1.7 8 3.6 5 6.6 5c1.9 0 3.3 1 5.4 3.1C14.1 6 15.5 5 17.4 5c3 0 4.9 3 3.8 6.3-1.7 4.6-9.2 9.2-9.2 9.2z"/></svg>';
+function syncWish(){
+  $$(".wishcount").forEach(e=>{e.textContent=wish.size;e.style.display=wish.size?"":"none"});
+  $$(".heart[data-id]").forEach(h=>{const on=wish.has(h.dataset.id);h.classList.toggle("on",on);h.setAttribute("aria-pressed",on);h.setAttribute("aria-label",on?"Remove from saved":"Save for later")});
+  const q=$("#qvWish");if(q)q.textContent=wish.has(q.dataset.id)?"♥ Saved":"♡ Save for later";
+}
+function toggleWish(id){
+  if(wish.has(id))wish.delete(id);else wish.add(id);
+  try{localStorage.setItem("mpese-wish",JSON.stringify([...wish]))}catch(e){}
+  syncWish();if(window.__redrawSaved)window.__redrawSaved();
+}
+
 /* product options */
 const SIZE_RULES=[
   [/slipper|sandal|shoe|sneaker|boot|footwear/i,["36","37","38","39","40","41","42","43","44","45"]],
@@ -87,11 +118,12 @@ function card(p){
   const out=soldOut(p),sz=sizesOf(p);
   const addBtn=out?`<button class="add" disabled><span>Sold out</span></button>`:`<button class="add" data-id="${p.id}">${ICON}<span>${sz?"Choose size":"Add to cart"}</span></button>`;
   const buyBtn=out?"":`<button class="buy" data-id="${p.id}">Buy now</button>`;
-  return `<article class="card${out?" soldout":""}"><div class="art" data-q="${p.id}" role="button" tabindex="0" aria-label="Quick view: ${esc(p.name)}">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}<span class="qv">Quick view</span></div><h3 data-q="${p.id}">${esc(p.name)}</h3>
+  return `<article class="card${out?" soldout":""}"><button class="heart" data-id="${p.id}" aria-label="Save for later" aria-pressed="false">${HEART}</button><div class="art" data-q="${p.id}" role="button" tabindex="0" aria-label="Quick view: ${esc(p.name)}">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}<span class="qv">Quick view</span></div><h3 data-q="${p.id}">${esc(p.name)}</h3>
   <div class="meta"><span>${esc((CATS[p.cat]||{}).title||"")}</span>${priceHTML(p)}</div>
   <div class="acts">${addBtn}${buyBtn}</div></article>`;
 }
 function wire(root){
+  root.querySelectorAll(".heart").forEach(h=>h.onclick=e=>{e.stopPropagation();toggleWish(h.dataset.id)});
   root.querySelectorAll(".add[data-id]").forEach(b=>b.onclick=()=>{const p=prod(b.dataset.id);if(sizesOf(p))openQV(p.id);else{add(p.id);bump(b)}});
   root.querySelectorAll(".buy").forEach(b=>b.onclick=()=>{const p=prod(b.dataset.id);if(sizesOf(p))openQV(p.id,true);else buyNow(p.id)});
   root.querySelectorAll("[data-q]").forEach(e=>{e.onclick=()=>openQV(e.dataset.q);e.onkeydown=ev=>{if(ev.key==="Enter"){ev.preventDefault();openQV(e.dataset.q)}}});
@@ -105,12 +137,12 @@ if(grid){
   tb.innerHTML=`<input class="inp" id="srch" type="search" placeholder="Search products" aria-label="Search products"><select class="inp" id="sortSel" aria-label="Sort products"><option value="">Sort: Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="az">Name: A to Z</option></select>`;
   grid.before(tb);
   const draw=()=>{
-    let list=P.filter(p=>(filter==="all"||p.cat===filter)&&(!q||(p.name+" "+((CATS[p.cat]||{}).title||"")).toLowerCase().includes(q)));
+    let list=P.filter(p=>(filter==="all"||(filter==="saved"?wish.has(p.id):p.cat===filter))&&(!q||(p.name+" "+((CATS[p.cat]||{}).title||"")).toLowerCase().includes(q)));
     if(sort==="lo")list=[...list].sort((x,y)=>x.price-y.price);
     if(sort==="hi")list=[...list].sort((x,y)=>y.price-x.price);
     if(sort==="az")list=[...list].sort((x,y)=>x.name.localeCompare(y.name));
-    grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">${q?"Nothing matches your search.":"No products here yet."}</p>`;
-    wire(grid);reveal(grid,prevN);prevN=Math.min(list.length,shown);
+    grid.innerHTML=list.length?list.slice(0,shown).map(card).join(""):`<p class="note" style="grid-column:1/-1">${q?"Nothing matches your search.":filter==="saved"?"No saved items yet. Tap the heart on any product to keep it here.":"No products here yet."}</p>`;
+    wire(grid);syncWish();reveal(grid,prevN);prevN=Math.min(list.length,shown);
     let m=$("#more");if(!m){m=document.createElement("div");m.id="more";m.style.cssText="text-align:center;margin-top:40px";grid.after(m)}
     m.innerHTML=list.length>shown?`<button class="btn ghost" id="moreBtn">Show more (${list.length-shown} left)</button>`:"";
     if($("#moreBtn"))$("#moreBtn").onclick=()=>{shown+=PAGE;draw()};
@@ -122,10 +154,12 @@ if(grid){
   if(f){
     f.querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.c;f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));reset()});
   }
+  window.__redrawSaved=()=>{if(filter==="saved")draw()};
+  if(location.hash==="#saved"&&f){const sb=f.querySelector('[data-c="saved"]');if(sb){filter="saved";f.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===sb))}}
   draw();
 }
 const feat=$("#featured");
-if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");wire(feat)}
+if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");wire(feat);syncWish()}
 
 /* cart: keys are "id" or "id|size|note" */
 let cart={};
@@ -148,6 +182,7 @@ function orderText(){
   const a=area();
   if(a)t+=`\nDelivery (${a.name}): ${a.fee==null?"to be confirmed":a.fee===0?"free":money(a.fee)}`;
   t+=`\nTotal: ${money(total())}${quoted()?" + delivery":""}`;
+  if(cur==="USD")t+=` (shop price ${moneyGHS(total())})`;
   const n=($("#oName")||{}).value,ph=($("#oPhone")||{}).value,ad=($("#oAddr")||{}).value;
   if(n)t+=`\n\nName: ${n}`;if(ph)t+=`\nPhone: ${ph}`;if(ad)t+=`\nDelivery address: ${ad}`;
   return t;
@@ -203,16 +238,19 @@ if($("#closeCart")){
       if(areas().length&&!area()){out.innerHTML=`<p class="small warn">Please choose a delivery area first.</p>`;return}
       if(quoted()){out.innerHTML=`<p class="small warn">Delivery outside Ghana is quoted on WhatsApp. Please send your order on WhatsApp and we will confirm the total.</p>`;return}
       if(!window.PaystackPop){out.innerHTML=`<p class="small warn">Payment is still loading or is blocked. Please try again, or send the order on WhatsApp.</p>`;return}
-      const amount=Math.round(total()*100);if(amount<=0)return;
+      const usd=cur==="USD";
+      const amount=Math.round((usd?total()/C.usd.rate:total())*100);if(amount<=0)return;
       const items=Object.keys(cart).map(k=>`${cart[k]} x ${label(k)}`).join("; ")+(area()?`; Delivery: ${area().name}`:"");
       const h=PaystackPop.setup({
-        key:C.paystackKey,email:email,amount:amount,currency:C.paystackCurrency||"GHS",
+        key:C.paystackKey,email:email,amount:amount,currency:usd?"USD":(C.paystackCurrency||"GHS"),
         ref:"MPESE-"+Date.now(),
         metadata:{custom_fields:[
           {display_name:"Customer",variable_name:"customer",value:name},
           {display_name:"Phone",variable_name:"phone",value:$("#oPhone").value},
           {display_name:"Address",variable_name:"address",value:$("#oAddr").value},
-          {display_name:"Items",variable_name:"items",value:items}]},
+          {display_name:"Items",variable_name:"items",value:items},
+          {display_name:"Total in GHS",variable_name:"total_ghs",value:moneyGHS(total())},
+          {display_name:"Paid in",variable_name:"paid_in",value:usd?"USD":"GHS"}]},
         callback:function(r){
           const msg=orderText()+`\n\nPAID online with Paystack. Reference: ${r.reference}`;
           cart={};save();renderCart();
@@ -232,22 +270,56 @@ if($("#closeCart")){
 const qvEl=document.createElement("div");qvEl.className="qvmodal";qvEl.id="qv";qvEl.innerHTML='<div class="qvbox" role="dialog" aria-modal="true" aria-label="Product details"><button class="x" id="qvX" aria-label="Close">×</button><div id="qvBody"></div></div>';
 document.body.appendChild(qvEl);
 function closeQV(){qvEl.classList.remove("on");document.body.classList.remove("noscroll")}
+const GUIDES={
+  shoes:{t:"Shoe size guide (EU)",head:["EU size","Foot length"],rows:[["36","22.7 cm"],["37","23.4 cm"],["38","24.1 cm"],["39","24.7 cm"],["40","25.4 cm"],["41","26.1 cm"],["42","26.7 cm"],["43","27.4 cm"],["44","28.1 cm"],["45","28.7 cm"]],
+    note:"Measure your foot from the heel to the longest toe and add 0.5 to 1 cm for comfort. Between two sizes? Choose the larger one."},
+  ring:{t:"Ring size guide (US sizes)",head:["Size","Inside diameter","Circumference"],rows:[["6","16.5 mm","51.9 mm"],["7","17.3 mm","54.4 mm"],["8","18.1 mm","57.0 mm"],["9","18.9 mm","59.5 mm"],["10","19.8 mm","62.1 mm"],["11","20.6 mm","64.6 mm"]],
+    note:"Wrap a thin strip of paper around the base of your finger, mark where it meets, and measure the length in mm. Compare it with the circumference."},
+  garment:{t:"Clothing size guide",head:["Size","Chest"],rows:[["S","91 to 96 cm"],["M","97 to 102 cm"],["L","103 to 110 cm"],["XL","111 to 118 cm"],["XXL","119 to 126 cm"]],
+    note:"Measure around the fullest part of your chest. These are approximate, and many smocks and kaftans have a loose, relaxed fit. Message us for the exact measurements of any piece."}
+};
+const guideKey=p=>{const i=SIZE_RULES.findIndex(r=>r[0].test(p.name));return i<0?null:["shoes","ring","garment"][i]};
+const guideHTML=p=>{const g=GUIDES[guideKey(p)];
+  if(!g)return `<p class="small">Not sure which size to choose? Message us on WhatsApp and we will help.</p>`;
+  return `<h4>${g.t}</h4><table><thead><tr>${g.head.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${g.rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="small">${g.note}</p>`};
+const extraImgs=p=>{
+  if(Array.isArray(p.images))return p.images;
+  const e=C.imageExt||"jpg",b=p.image?p.image.replace(/\.[^.\/]+$/,""):`images/${p.id}`;
+  return [2,3,4,5].map(n=>`${b}-${n}.${e}`);
+};
+let qvTok=0;
 function openQV(id,buy){
-  const p=prod(id);if(!p)return;const sz=sizesOf(p),out=soldOut(p);
-  const shareTxt=`Hello, have a look at this from ${C.shopName}: ${p.name} (${money(p.price)}). ${location.origin==="null"?"":location.href.split("#")[0]}`;
-  $("#qvBody").innerHTML=`<div class="qvgrid"><div class="qvimg">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}</div>
+  const p=prod(id);if(!p)return;const sz=sizesOf(p),out=soldOut(p),tok=++qvTok;
+  const shareTxt=`Hello, have a look at this from ${C.shopName}: ${p.name} (${moneyGHS(p.price)}). ${location.origin==="null"?"":location.href.split("#")[0]}`;
+  const customTxt=`Hello ${C.shopName}, I'd like a custom order based on: ${p.name}.\n\nSize or measurements:\nColour:\nEvent date:\nCity:`;
+  $("#qvBody").innerHTML=`<div class="qvgrid"><div class="qvleft"><div class="qvimg">${art(p)}${p.badge&&BADGE[p.badge]?`<span class="badge ${p.badge}">${BADGE[p.badge]}</span>`:""}</div><div class="thumbs" id="qvThumbs"></div></div>
   <div class="qvinfo"><p class="small cat">${esc((CATS[p.cat]||{}).title||"")}</p><h2>${esc(p.name)}</h2><p class="qvprice">${priceHTML(p)}</p><p class="qvdesc">${esc(descOf(p))}</p>
-  ${sz?`<p class="small lab">Size</p><div class="sizes" id="qvSizes">${sz.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>`:""}
+  ${sz?`<p class="small lab">Size <button type="button" class="linkbtn" id="qvGuideBtn">Size guide</button></p><div class="sizes" id="qvSizes">${sz.map(s=>`<button type="button" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div><div class="guide" id="qvGuide" hidden>${guideHTML(p)}</div>`:""}
   ${out?"":`<input class="inp" id="qvNote" placeholder="Colour or notes (optional)" aria-label="Colour or notes" maxlength="60">`}
   <p class="small warn" id="qvErr"></p>
   ${out?`<p class="small">This piece is sold out. Message us on WhatsApp to ask about a similar one.</p>`:`<div class="acts"><button class="add" id="qvAdd">${ICON}<span>Add to cart</span></button><button class="buy" id="qvBuy">Buy now</button></div>`}
-  <a class="btn ghost block" id="qvShare" target="_blank" rel="noopener" href="${esc(waLink(shareTxt)||"#")}">Share on WhatsApp</a></div></div>`;
+  <button class="btn ghost block" id="qvWish" data-id="${p.id}"></button>
+  <a class="btn ghost block" id="qvShare" target="_blank" rel="noopener" href="${esc(waLink(shareTxt)||"#")}">Share on WhatsApp</a>
+  <a class="linkbtn center" id="qvCustom" target="_blank" rel="noopener" href="${esc(waLink(customTxt)||"#")}">Need a custom size or colour? Ask us</a></div></div>`;
   let size="";
   $$("#qvSizes button").forEach(b=>b.onclick=()=>{size=b.dataset.s;$$("#qvSizes button").forEach(x=>x.classList.toggle("on",x===b));$("#qvErr").textContent=""});
+  if($("#qvGuideBtn"))$("#qvGuideBtn").onclick=()=>{const g=$("#qvGuide");g.hidden=!g.hidden};
+  $("#qvWish").onclick=()=>toggleWish(p.id);syncWish();
   const go=now=>{if(sz&&!size){$("#qvErr").textContent="Please choose a size.";return}
     const note=($("#qvNote").value||"").trim();
     if(now){closeQV();buyNow(p.id,size,note)}else{add(p.id,size,note);bump($("#qvAdd"))}};
   if(!out){$("#qvAdd").onclick=()=>go(false);$("#qvBuy").onclick=()=>go(true)}
+  /* extra photos: name them id-2.jpg, id-3.jpg ... (up to 5) */
+  const main=$(".qvimg>img");
+  if(main){
+    const first=main.getAttribute("src"),found=[];
+    const paint=()=>{if(tok!==qvTok)return;
+      const list=[{n:1,src:first},...found.sort((x,y)=>x.n-y.n)];
+      $("#qvThumbs").innerHTML=list.length>1?list.map((x,i)=>`<button type="button" data-i="${i}" class="${(main.getAttribute("src")===x.src)?"on":""}" aria-label="Photo ${i+1}"><img src="${esc(x.src)}" alt="" loading="lazy"></button>`).join(""):"";
+      $$("#qvThumbs button").forEach(b=>b.onclick=()=>{main.src=list[+b.dataset.i].src;$$("#qvThumbs button").forEach(y=>y.classList.toggle("on",y===b))});
+    };
+    extraImgs(p).slice(0,5).forEach((src,i)=>{const im=new Image();im.onload=()=>{found.push({n:i+2,src});paint()};im.src=src});
+  }
   qvEl.classList.add("on");document.body.classList.add("noscroll");
   if(buy&&sz)$("#qvErr").textContent="Please choose a size, then tap Buy now.";
 }

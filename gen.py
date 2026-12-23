@@ -55,6 +55,8 @@ def page(fname, title, desc, body):
   </a>
   <nav class="main" id="nav" aria-label="Main">{nav}</nav>
   <div class="right">
+    <button class="curbtn" id="curBtn" style="display:none" aria-label="Change currency"></button>
+    <a class="wishlink" href="shop.html#saved" aria-label="Saved items"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.2C1.7 8 3.6 5 6.6 5c1.9 0 3.3 1 5.4 3.1C14.1 6 15.5 5 17.4 5c3 0 4.9 3 3.8 6.3-1.7 4.6-9.2 9.2-9.2 9.2z"/></svg><span class="wishcount" style="display:none">0</span></a>
     <button class="cartbtn opencart" aria-label="Open cart"><svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg><span class="cartlabel">Cart</span><span class="cartcount">0</span></button>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
@@ -64,7 +66,7 @@ def page(fname, title, desc, body):
   <div class="in">
     <div><h4>{SHOP}</h4><p>Handcrafted jewellery, kente and fabrics, and artefacts from across Africa.</p></div>
     <div><h4>Shop</h4>{foot_links}</div>
-    <div><h4>Contact</h4><a href="contact.html">Contact us</a><a href="#" data-wa="Hello {SHOP}, I have a question.">WhatsApp us</a><a href="about.html">About us</a><a href="policies.html">Delivery, returns &amp; privacy</a></div>
+    <div><h4>Contact</h4><a href="contact.html">Contact us</a><a href="#" data-wa="Hello {SHOP}, I have a question.">WhatsApp us</a><a href="about.html">About us</a><a href="policies.html">Delivery, returns &amp; privacy</a><a href="#" data-join>Get new-arrival updates</a></div>
   </div>
   <div class="copy">© <span data-year></span> {SHOP}. All rights reserved.</div>
 </footer>
@@ -99,13 +101,19 @@ def page(fname, title, desc, body):
 </html>
 '''
 
+CUSTOM_WA = f"Hello {SHOP}, I'd like to request a custom order.&#10;&#10;Item:&#10;Size or measurements:&#10;Colour:&#10;Event date:&#10;City:"
+JOIN_WA = f"Hello {SHOP}, please add me to your new-arrivals updates."
+CUSTOM_BAND = f'''<section class="band custom"><h2>Custom and made-to-measure orders</h2><p>Ceremonial caps and crowns, kente cut to your size, matching sets for weddings and events. Tell us what you need and we will arrange it.</p><a class="btn wa" href="#" data-wa="{CUSTOM_WA}">Request a custom order</a></section>'''
+JOIN_BAND = '''<section class="band join"><h2>Be first to see new arrivals</h2><p>Join our WhatsApp updates for new pieces, restocks and festive offers. No spam, and you can leave any time.</p><a class="btn wa" href="#" data-join>Join our WhatsApp updates</a></section>'''
+
 def catpage(fname, key, title, blurb):
     return page(fname, f"{title} | {SHOP}", blurb, f'''
 <div class="pagehead"><div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / {title}</div>
 <h1>{title}</h1><p>{blurb}</p></div>
 <main class="wrap" style="padding-top:34px">
   <div class="grid" id="grid" data-cat="{key}"></div>
-</main>''')
+</main>
+<div class="wrap">{CUSTOM_BAND}</div>''')
 
 _mq=''.join(f'<span>{t}<i>✦</i></span>' for t in ['Handcrafted in Africa','Pay by card or mobile money','One-of-a-kind pieces','Jewellery','Kente &amp; Fabrics','African Artefacts'])*4
 HOME = f'''
@@ -139,6 +147,7 @@ HOME = f'''
     <div><b>2</b><h3>Pay online</h3><p>Open your cart, tap Checkout, choose your delivery area, then tap Pay now to pay by card or mobile money.</p></div>
     <div><b>3</b><h3>We deliver</h3><p>Once your payment is received, we confirm your order and arrange delivery. Prefer to chat first? You can also send your order on WhatsApp.</p></div>
   </div>
+  <div class="bands">{CUSTOM_BAND}{JOIN_BAND}</div>
   <div id="reviews" class="reviews" style="display:none"></div>
 </div>
 
@@ -153,7 +162,7 @@ SHOP_PAGE = page("shop.html", f"Shop all products | {SHOP}", "Browse all jewelle
 <main class="wrap" style="padding-top:34px">
   <div class="filters" id="filters">
     <button class="on" data-c="all">All</button><button data-c="jewellery">Jewellery</button>
-    <button data-c="fabrics">Kente &amp; Fabrics</button><button data-c="artefacts">Artefacts</button><button data-c="accessories">Accessories &amp; Footwear</button>
+    <button data-c="fabrics">Kente &amp; Fabrics</button><button data-c="artefacts">Artefacts</button><button data-c="accessories">Accessories &amp; Footwear</button><button data-c="saved">♡ Saved</button>
   </div>
   <div class="grid" id="grid" data-cat="all"></div>
 </main>''')
