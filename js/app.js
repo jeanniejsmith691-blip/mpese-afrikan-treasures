@@ -254,6 +254,13 @@ function openQV(id,buy){
 $("#qvX").onclick=closeQV;qvEl.onclick=e=>{if(e.target===qvEl)closeQV()};
 addEventListener("keydown",e=>{if(e.key==="Escape")closeQV()});
 
+/* founder photo: gentle 3D tilt that follows the pointer */
+const fp=$(".fphoto .pic");
+if(fp&&!reduce&&matchMedia("(hover:hover)").matches){
+  const box=fp.parentNode;
+  box.addEventListener("pointermove",e=>{const r=fp.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fp.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`});
+  box.addEventListener("pointerleave",()=>{fp.style.transform=""});
+}
 /* menu */
 const bg=$("#burger"),nav=$("#nav");
 if(bg)bg.onclick=()=>{const o=nav.classList.toggle("open");bg.setAttribute("aria-expanded",o)};

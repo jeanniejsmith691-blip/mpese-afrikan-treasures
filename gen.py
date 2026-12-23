@@ -147,7 +147,7 @@ SHOP_PAGE = page("shop.html", f"Shop all products | {SHOP}", "Browse all jewelle
 ABOUT = page("about.html", "About us | Mpɛsɛ Afrikan Treasures", "Where African heritage meets timeless elegance. The story, sourcing, mission and promise of Mpɛsɛ Afrikan Treasures.", '''
 <div class="pagehead"><div class="crumbs"><a href="index.html">Home</a> / About</div><h1>MPƐSƐ AFRIKAN TREASURES</h1><p>Where African Heritage Meets Timeless Elegance.</p></div>
 <section class="founder wrap">
-  <figure class="fphoto"><img src="images/about.jpg" alt="The founder of Mpɛsɛ Afrikan Treasures, wearing a green and gold hand-woven smock and a brass ankh pendant" width="1000" height="1387" loading="eager"><figcaption>The Founder</figcaption></figure>
+  <figure class="fphoto"><div class="pic"><img src="images/about.jpg" alt="The founder of Mpɛsɛ Afrikan Treasures, wearing a green and gold hand-woven smock and a brass ankh pendant" width="1000" height="1387" loading="eager"></div><figcaption>The Founder</figcaption></figure>
   <div class="ftext">
   <p>MPƐSƐ AFRIKAN TREASURES was born from a deep love for African culture, identity, creativity and heritage.</p>
   <p>I believe that African products are more than beautiful objects. They carry stories, traditions, memories and the wisdom of generations. From the colourful patterns of Kente to the beauty of handcrafted jewellery and traditional artefacts, every piece represents a part of our rich cultural identity.</p>
