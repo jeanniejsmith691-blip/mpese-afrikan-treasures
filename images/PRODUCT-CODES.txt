@@ -178,9 +178,9 @@ ACCESSORIES
   [x] s19.jpg  Cowrie shell headpiece with beaded tassels  GH₵36
   [x] s20.jpg  Cowrie shell ear cuff  GH₵40
   [x] s21.jpg  Black velvet headband with gold Adinkra symbols  GH₵20
-  [ ] s22.jpg  Ankara headwrap  GH₵22
-  [ ] s23.jpg  Beaded fascinator hat  GH₵35
-  [ ] s24.jpg  Kente flat cap  GH₵28
+  [x] s22.jpg  Kente-trim straw hat, jute tote and slippers set  GH₵22
+  [x] s23.jpg  Swallow-print straw hat and jute tote set  GH₵35
+  [x] s24.jpg  Ankara handbag with wooden handle and matching hand fan  GH₵28
   [ ] s25.jpg  Straw sun visor  GH₵18
   [ ] s26.jpg  Beaded crossbody bag  GH₵60
   [ ] s27.jpg  Kente print backpack  GH₵58
