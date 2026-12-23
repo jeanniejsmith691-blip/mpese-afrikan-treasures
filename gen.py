@@ -79,8 +79,7 @@ def page(fname, title, desc, body):
   </div>
 </aside>
 
-<script src="js/config.js?v=@@V@@"></script>
-<script src="js/products.js?v=@@V@@"></script>
+<script>var _t=Math.floor(Date.now()/60000);document.write('<script src="js/config.js?t='+_t+'"><\\/script><script src="js/products.js?t='+_t+'"><\\/script>')</script>
 <script src="js/app.js?v=@@V@@"></script>
 </body>
 </html>
