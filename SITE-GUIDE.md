@@ -74,3 +74,6 @@ Quick view shows a "Size guide" link for shoes, rings and clothes. The charts ar
 - The heart on each product saves it in the customer's own browser. The heart at the top of the page opens their saved items.
 - "Request a custom order" opens WhatsApp with a form-style message (item, size, colour, event date, city).
 - "Join our WhatsApp updates" sends you a message from people who want new-arrival news. Add them to a WhatsApp Broadcast list. If you create a WhatsApp Channel, paste its link in `whatsappChannel` in js/config.js and the button will open the Channel instead.
+
+## What the price covers ("each", "per pair", "per set")
+Every price on the site now says what it covers. It shows "each" by default, and "per set" or "per pair" when the product name contains "set" or "pair", and "per pair" for earrings, slippers and sandals. To change it for one product, add a unit to its line in js/products.js, for example `"unit":"per yard"` or `"unit":"per pair"`.

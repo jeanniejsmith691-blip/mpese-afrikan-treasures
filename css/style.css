@@ -515,3 +515,9 @@ body.noscroll{overflow:hidden}
 @media(max-width:560px){.curbtn{padding:7px 8px;font-size:.62rem}.wishlink{width:32px}.right{gap:4px}}
 @media(max-width:560px){.top .in{gap:6px}.logo .wm b{font-size:1.05rem}.logo .mark{width:32px;height:32px}.curbtn{padding:6px 7px}}
 @media(max-width:560px){.cartbtn{padding:7px 9px;gap:6px}.burger{padding:4px 2px}.top .in{padding-left:14px;padding-right:14px}}
+
+.unit{font-style:normal;font-size:.7rem;letter-spacing:.06em;color:var(--mute);margin-left:6px;white-space:nowrap;font-weight:400}
+.card .meta{align-items:baseline}
+.grid>*{min-width:0}
+.card .meta{flex-wrap:wrap;gap:2px 10px}
+.card .meta strong{white-space:nowrap}

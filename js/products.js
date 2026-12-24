@@ -2,6 +2,7 @@
    cat:   "jewellery" | "fabrics" | "artefacts" | "accessories"   (decides which page it appears on)
    image: optional. Put a photo in the images/ folder and add  image:"images/my-photo.jpg"  to the line.
           Leave it out to show the sample pattern instead.
+   unit:  optional. What the price covers, e.g. "each", "per pair", "per set", "per yard". If left out, the site says "each", or "per set" / "per pair" when the name has set / pair in it.
    badge: optional. "new" | "sale" | "sold"  (sold = Sold out, buttons disabled)
    oldPrice: optional, with badge "sale": the crossed-out old price
    desc:  optional short description shown in Quick view
