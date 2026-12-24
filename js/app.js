@@ -46,7 +46,7 @@ if(!reduce&&"IntersectionObserver" in window){
 }
 const io="IntersectionObserver" in window&&!reduce?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("shown");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -40px 0px"}):null;
 function reveal(root,skip){
-  const sel=".hero>*,.pagehead>*,.sechead>*,.tile,.steps>div,.story .in,.vals>div,.prose>*,.visit>*,.marquee,.note,.card,.filters,footer.site .in>div";
+  const sel=".hero>*,.pagehead>*,.sechead>*,.tile,.steps>div,.story .in,.vals>div,.prose>*,.visit>*,.marquee,.note,.card,.filters,.band,.rcard,.toolbar,.founder .ftext>*,footer.site .in>div";
   (root||document).querySelectorAll(sel).forEach((el,i)=>{
     if(el.classList.contains("rv"))return;
     el.classList.add("rv");
@@ -175,7 +175,7 @@ const delFee=()=>{const a=area();return a&&typeof a.fee==="number"?a.fee:0};
 const quoted=()=>{const a=area();return !!a&&a.fee==null};
 const total=()=>sub()+delFee();
 const label=k=>{const {p,size,note}=pk(k);return p.name+(size?` (Size ${size})`:"")+(note?` [${note}]`:"")};
-function add(id,size,note,n){const k=id+(size||note?`|${size||""}|${(note||"").replace(/\|/g," ")}`:"");cart[k]=(cart[k]||0)+(n||1);save();renderCart()}
+function add(id,size,note,n){const k=id+(size||note?`|${size||""}|${(note||"").replace(/\|/g," ")}`:"");cart[k]=(cart[k]||0)+(n||1);save();renderCart();if(window.__pop)window.__pop()}
 function setQty(k,q){if(q<=0)delete cart[k];else cart[k]=q;save();renderCart()}
 function orderText(){
   const lines=Object.keys(cart).map(k=>`- ${cart[k]} x ${label(k)} (${money(pk(k).p.price*cart[k])})`);
@@ -345,6 +345,21 @@ if(rv&&Array.isArray(C.reviews)&&C.reviews.length){
 if(C.gaId&&/^G-[A-Z0-9]+$/.test(C.gaId)){
   const s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+C.gaId;document.head.appendChild(s);
   window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",C.gaId);
+}
+/* lively extras: scroll progress bar, back-to-top, cart pop */
+if(!reduce){
+  const bar=document.createElement("div");bar.className="progress";document.body.appendChild(bar);
+  const up=document.createElement("button");up.className="totop";up.setAttribute("aria-label","Back to top");up.innerHTML="&#8593;";document.body.appendChild(up);
+  up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+  let tick=false;
+  const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{
+    const h=document.documentElement.scrollHeight-innerHeight,y=scrollY;
+    bar.style.transform=`scaleX(${h>0?Math.min(1,y/h):0})`;up.classList.toggle("show",y>700);
+    const hw=$(".herowrap #herobg");if(hw&&y<900)hw.style.transform=`translate3d(0,${y*.12}px,0)`;
+    tick=false})};
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  const popCart=()=>$$(".cartbtn").forEach(b=>{b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop")});
+  window.__pop=popCart;
 }
 /* menu */
 const bg=$("#burger"),nav=$("#nav");
