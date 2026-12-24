@@ -111,7 +111,7 @@ const soldOut=p=>p.badge==="sold";
 const BADGE={new:"New",sale:"Sale",sold:"Sold out"};
 const ICON='<svg class="ci" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.7l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.4a1.5 1.5 0 0 0 1.5-1.1l1.6-7.1H6.2"/></svg>';
 const unitOf=p=>p.unit||(/\bsets?\b/i.test(p.name)?"per set":/\bpairs?\b|earrings|slippers|sandals|shoes/i.test(p.name)?"per pair":"each");
-const priceHTML=p=>{const u=`<em class="unit">${esc(unitOf(p))}</em>`;return p.oldPrice&&p.oldPrice>p.price?`<strong><s class="old">${money(p.oldPrice)}</s> ${money(p.price)}</strong>${u}`:`<strong>${money(p.price)}</strong>${u}`}
+const priceHTML=p=>{const u=`<em class="unit">${esc(unitOf(p))}</em>`;return `<span class="pr">${p.oldPrice&&p.oldPrice>p.price?`<strong><s class="old">${money(p.oldPrice)}</s> ${money(p.price)}</strong>`:`<strong>${money(p.price)}</strong>`}${u}</span>`}
 const descOf=p=>p.desc||`${p.name}. A handpicked piece from ${C.shopName}, sourced from African artisans. Tell us on WhatsApp if you would like more photos.`;
 
 /* product cards */
