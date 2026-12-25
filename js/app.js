@@ -336,9 +336,12 @@ if(fp&&!reduce&&matchMedia("(hover:hover)").matches){
 }
 /* customer reviews (only real ones from config.js) */
 const rv=$("#reviews");
-if(rv&&Array.isArray(C.reviews)&&C.reviews.length){
+const realRv=Array.isArray(C.reviews)?C.reviews:[];
+const prevRv=!realRv.length&&/[?&]preview=reviews/.test(location.search)&&Array.isArray(C.sampleReviews);
+const rvList=realRv.length?realRv:(prevRv?C.sampleReviews:[]);
+if(rv&&rvList.length){
   rv.style.display="";
-  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div><div class="rgrid">${C.reviews.map(r=>`<blockquote class="rcard"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
   reveal(rv);
 }
 /* optional Google Analytics */

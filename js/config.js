@@ -25,6 +25,14 @@ window.CONFIG = {
   // The section stays hidden while this list is empty. Example line:
   //   {name:"Ama K.", place:"Accra", text:"The kente is beautiful and arrived fast."},
   reviews: [],
+  // SAMPLE reviews (made-up text). They are NEVER shown to customers.
+  // To preview the layout privately, open: your-site/index.html?preview=reviews
+  // When you have real reviews, copy these lines into the reviews list above and replace the words and names.
+  sampleReviews: [
+    {name:"First name", place:"Accra", text:"Write your customer's own words here. For example: The kente is beautiful and arrived on time."},
+    {name:"First name", place:"Kumasi", text:"Write the second customer's words here. For example: Lovely quality, exactly like the photos."},
+    {name:"First name", place:"London", text:"Write the third customer's words here. For example: Great service, and the brass ring fits perfectly."}
+  ],
   // Optional: Google Analytics ID (looks like G-XXXXXXXXXX). Leave "" to switch analytics off.
   gaId: "",
   // Optional: show overseas customers approximate prices in US dollars (display only).
