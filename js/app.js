@@ -162,6 +162,20 @@ if(grid){
 const feat=$("#featured");
 if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");wire(feat);syncWish()}
 
+/* celebration burst after payment */
+function celebrate(){
+  if(reduce)return;
+  const host=$("#drawer")||document.body;
+  const box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+  const cols=["#c9a45c","#f0d58f","#1f7a4d","#b3261e","#f6edd9","#16100c"];
+  for(let i=0;i<46;i++){
+    const s=document.createElement("i");
+    const ang=Math.random()*Math.PI-Math.PI,dist=140+Math.random()*260;
+    s.style.cssText=`--x:${Math.cos(ang)*dist}px;--y:${Math.sin(ang)*dist-40}px;--r:${(Math.random()*720-360)|0}deg;--d:${(Math.random()*.25).toFixed(2)}s;--t:${(1.6+Math.random()*1.2).toFixed(2)}s;background:${cols[i%cols.length]};${i%3===0?"border-radius:50%;":""}width:${6+Math.random()*6|0}px;height:${8+Math.random()*8|0}px`;
+    box.appendChild(s);
+  }
+  host.appendChild(box);setTimeout(()=>box.remove(),3400);
+}
 /* review prompt (used after payment and on the Home page) */
 const STARS_TXT=n=>"★".repeat(n)+"☆".repeat(5-n);
 function reviewPrompt(){
@@ -283,7 +297,7 @@ if($("#closeCart")){
           const l=waLink(msg);
           const first=((nm||"").trim().split(/\s+/)[0])||"";
           $("#cartBody").innerHTML=`<div class="thanks"><div class="tick" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a45c" stroke-width="2"/><path d="M15 27l8 8 15-17" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Thank you${first?", "+esc(first):""}!</h3><p>Your payment was received.<br>Reference: <b>${esc(r.reference)}</b></p>${l?`<p><a class="btn wa" href="${esc(l)}" target="_blank" rel="noopener">Send delivery details on WhatsApp</a></p><p class="small">Please send this message so we can arrange delivery to you.</p>`:""}${reviewPrompt()}</div>`;
-          wireReview($("#cartBody"));
+          wireReview($("#cartBody"));celebrate();
           $("#cartFoot").style.display="none";
         },
         onClose:function(){out.innerHTML=`<p class="small">Payment window closed. Your cart is saved.</p>`}

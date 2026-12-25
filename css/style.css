@@ -626,3 +626,22 @@ footer.site a{transition:transform .3s,color .3s}footer.site a:hover{transform:t
 
 .testbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#9b2c1f;color:#fff;text-align:center;font-size:.76rem;letter-spacing:.04em;padding:8px 12px}
 body.is-test .fab{bottom:56px}
+
+/* ===== animated thank-you ===== */
+.confetti{position:absolute;left:50%;top:150px;width:0;height:0;z-index:80;pointer-events:none}
+.confetti i{position:absolute;left:0;top:0;opacity:0;animation:conf var(--t) cubic-bezier(.15,.7,.3,1) var(--d) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 220px)) rotate(var(--r))}}
+.thanks .tick{animation:tickPop .7s cubic-bezier(.2,.9,.3,1.5) both}
+@keyframes tickPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.thanks .tick::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:ring 1.6s ease-out .5s 2}
+.thanks .tick{position:relative}
+@keyframes ring{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+.thanks>*:not(.tick){opacity:0;animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+.thanks>h3{animation-delay:.5s}.thanks>p:nth-of-type(1){animation-delay:.7s}.thanks>p:nth-of-type(2){animation-delay:.9s}.thanks>p:nth-of-type(3){animation-delay:1.05s}.thanks>.rate{animation-delay:1.3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.thanks .btn.wa{animation:rise .7s cubic-bezier(.2,.7,.2,1) .9s forwards,waGlow 2.4s ease-in-out 1.8s infinite}
+@keyframes waGlow{0%,100%{box-shadow:0 0 0 0 rgba(37,170,90,.5)}60%{box-shadow:0 0 0 14px rgba(37,170,90,0)}}
+.thanks .rstars button{animation:starWave 2.4s ease-in-out 2s 2}
+.thanks .rstars button:nth-child(2){animation-delay:2.1s}.thanks .rstars button:nth-child(3){animation-delay:2.2s}.thanks .rstars button:nth-child(4){animation-delay:2.3s}.thanks .rstars button:nth-child(5){animation-delay:2.4s}
+@keyframes starWave{0%,60%,100%{transform:none}30%{transform:translateY(-7px) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){.thanks>*,.thanks .tick,.thanks .tick::after,.thanks .btn.wa,.thanks .rstars button{animation:none!important;opacity:1!important}.confetti{display:none}}
