@@ -22,20 +22,21 @@ window.CONFIG = {
     {name:"Outside Ghana (we quote you on WhatsApp)", fee:null}
   ],
   // Customer reviews shown on the Home page. Only add REAL reviews from real customers (with their permission).
+  // rating is the stars the customer gave, from 1 to 5 (leave it out to show no stars).
   // The section stays hidden while this list is empty. Example line:
-  //   {name:"Ama K.", place:"Accra", text:"The kente is beautiful and arrived fast."},
-  reviews: [{name:"Joseph Silade", place:"Kumasi", text:"The kente is Authentic, beautiful and arrived on time."},
-    {name:"Sarah Sackey", place:"Cape Coast", text:"My shopping experience with MPƐSƐ AFRIKAN TREASURES was wonderful. From discovering the collection to receiving my order, I appreciated the attention given to the products and their presentation. The piece I purchased was beautiful and carried the cultural elegance I was looking for. I am very happy with my purchase.."},
-    {name:"Ceyon Frank", place:"London", text:"I purchased from MPƐSƐ AFRIKAN TREASURES because I wanted something that represented our culture and identity. I am glad I made that decision. My purchase reminds me of the beauty of our traditions, and I love having something that reflects where we come from"},
-    {name:"Vera Amankwah", place:"Accra", text:"I have bought many beautiful things over the years, but this purchase feels different. It is not simply about owning something attractive; it is about appreciating the culture, creativity and stories behind African products. I am proud of my purchase and look forward to shopping here again."}
+  //   {name:"Ama K.", rating:5, place:"Accra", text:"The kente is beautiful and arrived fast."},
+  reviews: [{name:"Joseph Silade", rating:5, place:"Kumasi", text:"The kente is Authentic, beautiful and arrived on time."},
+    {name:"Sarah Sackey", rating:5, place:"Cape Coast", text:"My shopping experience with MPƐSƐ AFRIKAN TREASURES was wonderful. From discovering the collection to receiving my order, I appreciated the attention given to the products and their presentation. The piece I purchased was beautiful and carried the cultural elegance I was looking for. I am very happy with my purchase.."},
+    {name:"Ceyon Frank", rating:5, place:"London", text:"I purchased from MPƐSƐ AFRIKAN TREASURES because I wanted something that represented our culture and identity. I am glad I made that decision. My purchase reminds me of the beauty of our traditions, and I love having something that reflects where we come from"},
+    {name:"Vera Amankwah", rating:5, place:"Accra", text:"I have bought many beautiful things over the years, but this purchase feels different. It is not simply about owning something attractive; it is about appreciating the culture, creativity and stories behind African products. I am proud of my purchase and look forward to shopping here again."}
 ],
   // SAMPLE reviews (made-up text). They are NEVER shown to customers.
   // To preview the layout privately, open: your-site/index.html?preview=reviews
   // When you have real reviews, copy these lines into the reviews list above and replace the words and names.
   sampleReviews: [
-    {name:"First name", place:"Accra", text:"Write your customer's own words here. For example: The kente is beautiful and arrived on time."},
-    {name:"First name", place:"Kumasi", text:"Write the second customer's words here. For example: Lovely quality, exactly like the photos."},
-    {name:"First name", place:"London", text:"Write the third customer's words here. For example: Great service, and the brass ring fits perfectly."}
+    {name:"First name", rating:5, place:"Accra", text:"Write your customer's own words here. For example: The kente is beautiful and arrived on time."},
+    {name:"First name", rating:5, place:"Kumasi", text:"Write the second customer's words here. For example: Lovely quality, exactly like the photos."},
+    {name:"First name", rating:5, place:"London", text:"Write the third customer's words here. For example: Great service, and the brass ring fits perfectly."}
   ],
   // Optional: Google Analytics ID (looks like G-XXXXXXXXXX). Leave "" to switch analytics off.
   gaId: "",

@@ -338,10 +338,12 @@ if(fp&&!reduce&&matchMedia("(hover:hover)").matches){
 const rv=$("#reviews");
 const realRv=Array.isArray(C.reviews)?C.reviews:[];
 const prevRv=!realRv.length&&/[?&]preview=reviews/.test(location.search)&&Array.isArray(C.sampleReviews);
+const STAR='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z"/></svg>';
+const stars=n=>{n=Math.max(0,Math.min(5,Math.round(+n||0)));return n?`<span class="stars" role="img" aria-label="${n} out of 5 stars">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}">${STAR}</i>`).join("")}</span>`:""};
 const rvList=realRv.length?realRv:(prevRv?C.sampleReviews:[]);
 if(rv&&rvList.length){
   rv.style.display="";
-  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard${(r.text||"").length>180?" long":""}"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${(()=>{const rs=rvList.filter(r=>+r.rating>0);if(rs.length<rvList.length||!rs.length)return "";const avg=rs.reduce((s,r)=>s+(+r.rating),0)/rs.length;return `<p class="ravg">${stars(Math.round(avg))}<span><b>${avg.toFixed(1)}</b> out of 5 from ${rs.length} customer review${rs.length>1?"s":""}</span></p>`})()}${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard${(r.text||"").length>180?" long":""}">${stars(r.rating)}<p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
   const rg=rv.querySelector(".rgrid"),n=rvList.length,cols=n===4?2:Math.min(n,3);
   if(innerWidth>800)rg.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   if(n===1)rg.style.maxWidth="560px",rg.style.margin="30px auto 0";
