@@ -28,7 +28,7 @@ window.CONFIG = {
   // The section stays hidden while this list is empty. Example line:
   //   {name:"Ama K.", rating:5, place:"Accra", text:"The kente is beautiful and arrived fast."},
   // Optional: your Google review link (Google Business Profile > Get more reviews). Adds a "Review us on Google" button.
-  googleReviewUrl: "",
+  googleReviewUrl: "https://g.page/r/CW2zzzgh6ifHEBM/review",
   reviews: [{name:"Joseph Silade", rating:5, place:"Kumasi", text:"The kente is Authentic, beautiful and arrived on time."},
     {name:"Sarah Sackey", rating:5, place:"Cape Coast", text:"My shopping experience with MPƐSƐ AFRIKAN TREASURES was wonderful. From discovering the collection to receiving my order, I appreciated the attention given to the products and their presentation. The piece I purchased was beautiful and carried the cultural elegance I was looking for. I am very happy with my purchase.."},
     {name:"Ceyon Frank", rating:5, place:"London", text:"I purchased from MPƐSƐ AFRIKAN TREASURES because I wanted something that represented our culture and identity. I am glad I made that decision. My purchase reminds me of the beauty of our traditions, and I love having something that reflects where we come from"},
