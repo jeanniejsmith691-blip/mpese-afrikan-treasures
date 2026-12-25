@@ -162,6 +162,26 @@ if(grid){
 const feat=$("#featured");
 if(feat){feat.innerHTML=["j1","f1","a1","f4"].map(prod).filter(Boolean).map(card).join("");wire(feat);syncWish()}
 
+/* review prompt (used after payment and on the Home page) */
+const STARS_TXT=n=>"★".repeat(n)+"☆".repeat(5-n);
+function reviewPrompt(){
+  const g=C.googleReviewUrl?`<a class="btn ghost block" href="${esc(C.googleReviewUrl)}" target="_blank" rel="noopener">Review us on Google</a>`:"";
+  return `<div class="rate"><h4>How was your shopping experience?</h4><p class="small">Tap a star. We will open WhatsApp so you can add a few words.</p><div class="rstars" role="group" aria-label="Rate us">${[1,2,3,4,5].map(n=>`<button type="button" data-r="${n}" aria-label="${n} star${n>1?"s":""}">${STAR_BTN}</button>`).join("")}</div>${g}</div>`;
+}
+const STAR_BTN='<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.6 1.2 6.6L12 17.5 6.1 20.7l1.2-6.6L2.5 9.5l6.6-.9z"/></svg>';
+function wireReview(root){
+  root.querySelectorAll(".rstars").forEach(box=>{
+    const bs=[...box.querySelectorAll("button")];
+    const paint=n=>bs.forEach((b,i)=>b.classList.toggle("on",i<n));
+    bs.forEach((b,i)=>{
+      b.onmouseenter=()=>paint(i+1);b.onfocus=()=>paint(i+1);
+      b.onclick=()=>{paint(i+1);const n=i+1;
+        const l=waLink(`Hello ${C.shopName}, here is my review.\n\nRating: ${STARS_TXT(n)} (${n} out of 5)\nMy experience: \n\nMy first name:\nMy city:\nYou may show my review on your website: Yes / No`);
+        if(l)window.open(l,"_blank","noopener")};
+    });
+    box.onmouseleave=()=>paint(0);
+  });
+}
 /* cart: keys are "id" or "id|size|note" */
 let cart={};
 try{cart=JSON.parse(localStorage.getItem("mpese-cart")||"{}")}catch(e){cart={}}
@@ -254,9 +274,12 @@ if($("#closeCart")){
           {display_name:"Paid in",variable_name:"paid_in",value:usd?"USD":"GHS"}]},
         callback:function(r){
           const msg=orderText()+`\n\nPAID online with Paystack. Reference: ${r.reference}`;
+          const nm=($("#oName")||{}).value;
           cart={};save();renderCart();
           const l=waLink(msg);
-          $("#cartBody").innerHTML=`<div class="empty"><h3 style="font-size:1.8rem;color:var(--ink)">Thank you!</h3><p>Your payment was received.<br>Reference: <b>${esc(r.reference)}</b></p>${l?`<p><a class="btn wa" href="${esc(l)}" target="_blank" rel="noopener">Send delivery details on WhatsApp</a></p>`:""}</div>`;
+          const first=((nm||"").trim().split(/\s+/)[0])||"";
+          $("#cartBody").innerHTML=`<div class="thanks"><div class="tick" aria-hidden="true"><svg viewBox="0 0 52 52" width="64" height="64"><circle cx="26" cy="26" r="24" fill="none" stroke="#c9a45c" stroke-width="2"/><path d="M15 27l8 8 15-17" fill="none" stroke="#c9a45c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Thank you${first?", "+esc(first):""}!</h3><p>Your payment was received.<br>Reference: <b>${esc(r.reference)}</b></p>${l?`<p><a class="btn wa" href="${esc(l)}" target="_blank" rel="noopener">Send delivery details on WhatsApp</a></p><p class="small">Please send this message so we can arrange delivery to you.</p>`:""}${reviewPrompt()}</div>`;
+          wireReview($("#cartBody"));
           $("#cartFoot").style.display="none";
         },
         onClose:function(){out.innerHTML=`<p class="small">Payment window closed. Your cart is saved.</p>`}
@@ -344,6 +367,7 @@ const rvList=realRv.length?realRv:(prevRv?C.sampleReviews:[]);
 if(rv&&rvList.length){
   rv.style.display="";
   rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${(()=>{const rs=rvList.filter(r=>+r.rating>0);if(rs.length<rvList.length||!rs.length)return "";const avg=rs.reduce((s,r)=>s+(+r.rating),0)/rs.length;return `<p class="ravg">${stars(Math.round(avg))}<span><b>${avg.toFixed(1)}</b> out of 5 from ${rs.length} customer review${rs.length>1?"s":""}</span></p>`})()}${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard${(r.text||"").length>180?" long":""}">${stars(r.rating)}<p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  rv.insertAdjacentHTML("beforeend",`<div class="rate home">${reviewPrompt()}</div>`);wireReview(rv);
   const rg=rv.querySelector(".rgrid"),n=rvList.length,cols=n===4?2:Math.min(n,3);
   if(innerWidth>800)rg.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
   if(n===1)rg.style.maxWidth="560px",rg.style.margin="30px auto 0";
