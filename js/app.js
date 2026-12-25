@@ -250,7 +250,11 @@ if($("#closeCart")){
 
   /* Paystack */
   const payBtn=$("#payBtn");
-  if(C.paystackKey&&payBtn){
+  let testMode=false;
+  try{if(/[?&]paytest=1/.test(location.search))sessionStorage.setItem("mpese-paytest","1");if(/[?&]paytest=0/.test(location.search))sessionStorage.removeItem("mpese-paytest");testMode=sessionStorage.getItem("mpese-paytest")==="1"&&!!C.paystackTestKey}catch(e){}
+  const PSKEY=testMode?C.paystackTestKey:C.paystackKey;
+  if(testMode){const tb=document.createElement("div");tb.className="testbar";tb.textContent="TEST MODE: payments are fake and no money moves. Add ?paytest=0 to the address to leave test mode.";document.body.appendChild(tb);document.body.classList.add("is-test")}
+  if(PSKEY&&payBtn){
     payBtn.style.display="";
     const ps=document.createElement("script");ps.src="https://js.paystack.co/v1/inline.js";ps.async=true;document.head.appendChild(ps);
     payBtn.onclick=()=>{
@@ -263,7 +267,7 @@ if($("#closeCart")){
       const amount=Math.round(total()*100);if(amount<=0)return;
       const items=Object.keys(cart).map(k=>`${cart[k]} x ${label(k)}`).join("; ")+(area()?`; Delivery: ${area().name}`:"");
       const h=PaystackPop.setup({
-        key:C.paystackKey,email:email,amount:amount,currency:usd?"USD":(C.paystackCurrency||"GHS"),
+        key:PSKEY,email:email,amount:amount,currency:usd?"USD":(C.paystackCurrency||"GHS"),
         ref:"MPESE-"+Date.now(),
         metadata:{custom_fields:[
           {display_name:"Customer",variable_name:"customer",value:name},

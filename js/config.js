@@ -11,6 +11,8 @@ window.CONFIG = {
   instagram: "",         // full link, optional
   facebook: "",          // full link, optional
   paystackKey: "pk_live_72403d03616d67a248585cc731e2017384ed4b81",       // your Paystack PUBLIC key (starts pk_live_ or pk_test_). Never put your secret key here.
+  // Test key (starts with pk_test_). Safe to keep here. It is used ONLY when the site is opened with ?paytest=1 on the end of the address.
+  paystackTestKey: "pk_test_d74b944b6b32692a24dca105a974e700fceaa572",
   paystackCurrency: "GHS", // GHS for Ghana. Must match your Paystack account.
   // Delivery choices shown at checkout. fee = price in GH₵. Use fee:null for "we quote you on WhatsApp".
   // These fees are SAMPLES. Change them to your real delivery prices.

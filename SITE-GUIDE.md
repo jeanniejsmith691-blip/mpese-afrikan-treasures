@@ -77,3 +77,6 @@ Quick view shows a "Size guide" link for shoes, rings and clothes. The charts ar
 
 ## What the price covers ("each", "per pair", "per set")
 Every price on the site now says what it covers. It shows "each" by default, and "per set" or "per pair" when the product name contains "set" or "pair", and "per pair" for earrings, slippers and sandals. To change it for one product, add a unit to its line in js/products.js, for example `"unit":"per yard"` or `"unit":"per pair"`.
+
+## Testing payments without real money
+Open the shop with `?paytest=1` on the end, for example `.../shop.html?paytest=1`. A red "TEST MODE" bar appears and checkout uses your Paystack **test** key (`paystackTestKey` in js/config.js). Use test card 4084 0840 8408 4081, any future expiry, CVV 408. Real customers never see test mode. Add `?paytest=0` to leave it. Check test payments in your Paystack dashboard with Test mode switched on.
