@@ -341,7 +341,10 @@ const prevRv=!realRv.length&&/[?&]preview=reviews/.test(location.search)&&Array.
 const rvList=realRv.length?realRv:(prevRv?C.sampleReviews:[]);
 if(rv&&rvList.length){
   rv.style.display="";
-  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  rv.innerHTML=`<div class="sechead"><h2>What our customers say</h2></div>${prevRv?`<p class="note" style="text-align:center;color:#9b2c1f">Preview only. This is sample text and customers cannot see it.</p>`:""}<div class="rgrid">${rvList.map(r=>`<blockquote class="rcard${(r.text||"").length>180?" long":""}"><p>${esc(r.text||"")}</p><footer>${esc(r.name||"")}${r.place?`, ${esc(r.place)}`:""}</footer></blockquote>`).join("")}</div>`;
+  const rg=rv.querySelector(".rgrid"),n=rvList.length,cols=n===4?2:Math.min(n,3);
+  if(innerWidth>800)rg.style.gridTemplateColumns=`repeat(${cols},minmax(0,1fr))`;
+  if(n===1)rg.style.maxWidth="560px",rg.style.margin="30px auto 0";
   reveal(rv);
 }
 /* optional Google Analytics */

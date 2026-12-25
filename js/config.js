@@ -24,11 +24,11 @@ window.CONFIG = {
   // Customer reviews shown on the Home page. Only add REAL reviews from real customers (with their permission).
   // The section stays hidden while this list is empty. Example line:
   //   {name:"Ama K.", place:"Accra", text:"The kente is beautiful and arrived fast."},
-  reviews: [{name:"Joseph Silade", place:"Kumasi", text:" The kente is Authentic, beautiful and arrived on time."},
+  reviews: [{name:"Joseph Silade", place:"Kumasi", text:"The kente is Authentic, beautiful and arrived on time."},
     {name:"Sarah Sackey", place:"Cape Coast", text:"My shopping experience with MPƐSƐ AFRIKAN TREASURES was wonderful. From discovering the collection to receiving my order, I appreciated the attention given to the products and their presentation. The piece I purchased was beautiful and carried the cultural elegance I was looking for. I am very happy with my purchase.."},
-    {name:"Ceyon Frank", place:"London", text:"I purchased from MPƐSƐ AFRIKAN TREASURES because I wanted something that represented our culture and identity. I am glad I made that decision. My purchase reminds me of the beauty of our traditions, and I love having something that reflects where we come from"}
-    {name:"Vera Amankwah", place:"Accra", text:"I have bought many beautiful things over the years, but this purchase feels different. It is not simply about owning something attractive; it is about appreciating the culture, creativity and stories behind African products. I am proud of my purchase and look forward to shopping here again."} 
-],],
+    {name:"Ceyon Frank", place:"London", text:"I purchased from MPƐSƐ AFRIKAN TREASURES because I wanted something that represented our culture and identity. I am glad I made that decision. My purchase reminds me of the beauty of our traditions, and I love having something that reflects where we come from"},
+    {name:"Vera Amankwah", place:"Accra", text:"I have bought many beautiful things over the years, but this purchase feels different. It is not simply about owning something attractive; it is about appreciating the culture, creativity and stories behind African products. I am proud of my purchase and look forward to shopping here again."}
+],
   // SAMPLE reviews (made-up text). They are NEVER shown to customers.
   // To preview the layout privately, open: your-site/index.html?preview=reviews
   // When you have real reviews, copy these lines into the reviews list above and replace the words and names.
