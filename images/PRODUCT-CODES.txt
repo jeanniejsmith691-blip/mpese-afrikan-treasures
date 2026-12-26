@@ -35,13 +35,13 @@ JEWELLERY
   [x] j31.jpg  Brass Dwennimmeh ring  GH₵150
   [x] j32.jpg  Brass Africa-shaped face pendant on cord  GH₵300
   [x] j33.jpg  Cowrie shell necklace with wooden beads  GH₵16
-  [ ] j34.jpg  Shell bead necklace  GH₵34
-  [ ] j35.jpg  Beaded hair clips, set of 4  GH₵15
+  [x] j34.jpg  Gold filigree wide cuff bracelets (pair)  GH₵34
+  [x] j35.jpg  Gold bead necklace and bracelet set with triangle pendant  GH₵15
   [ ] j36.jpg  Maasai beaded belt  GH₵62
   [ ] j37.jpg  Beaded keyring  GH₵12
   [ ] j38.jpg  Trade bead necklace  GH₵60
   [ ] j39.jpg  Brass bead drop earrings  GH₵28
-  [ ] j40.jpg  Wide beaded cuff  GH₵30
+  [x] j40.jpg  Gold bead necklace with round medallion pendant  GH₵30
   [ ] j41.jpg  Beaded bracelet trio  GH₵26
   [ ] j42.jpg  Bone bead choker  GH₵33
   [ ] j43.jpg  Cowrie hair accessories  GH₵14
@@ -53,7 +53,7 @@ JEWELLERY
   [ ] j49.jpg  Stone pendant necklace  GH₵45
   [ ] j50.jpg  Beaded statement earrings  GH₵32
 
-FABRICS
+KENTE & FABRICS
   [x] f1.jpg  Brown tunic with white symbol print  GH₵95
   [x] f2.jpg  Adinkra print fabric, black  GH₵48
   [x] f3.jpg  Kente cloth, golden diamond pattern  GH₵36
@@ -105,14 +105,14 @@ FABRICS
   [ ] f49.jpg  Indigo wall panel  GH₵76
   [ ] f50.jpg  Mud cloth fabric, 2 yards  GH₵52
 
-ARTEFACTS
+AFRICAN ARTEFACTS
   [x] a1.jpg  Handcrafted coconut shell cup with handle  GH₵185
-  [ ] a2.jpg  Hand-woven storage basket  GH₵64
-  [ ] a3.jpg  Raffia wall plate  GH₵42
-  [ ] a4.jpg  Carved wooden mask  GH₵140
-  [ ] a5.jpg  Akuaba fertility doll  GH₵48
-  [ ] a6.jpg  Benin-style bronze plaque replica  GH₵130
-  [ ] a7.jpg  Soapstone bowl  GH₵35
+  [x] a2.jpg  Red djembe drum with Gye Nyame carving  GH₵64
+  [x] a3.jpg  Pair of black carved tribal masks on stands  GH₵42
+  [x] a4.jpg  Pair of carved wooden thinker figures  GH₵140
+  [x] a5.jpg  Carved wooden Ashanti stool, golden finish  GH₵48
+  [x] a6.jpg  Ashanti wooden stool with Gye Nyame carving  GH₵130
+  [x] a7.jpg  Akuaba fertility doll on stone base  GH₵35
   [ ] a8.jpg  Djembe drum  GH₵150
   [ ] a9.jpg  Kalimba thumb piano  GH₵28
   [ ] a10.jpg  Wooden giraffe pair  GH₵55
@@ -157,7 +157,7 @@ ARTEFACTS
   [ ] a49.jpg  Woven laundry basket  GH₵72
   [ ] a50.jpg  Handcrafted drum stool  GH₵79
 
-ACCESSORIES
+ACCESSORIES & FOOTWEAR
   [x] s1.jpg  Beaded leather sandals with cowrie shells  GH₵45
   [x] s2.jpg  Beaded leather thong sandals, multicolour  GH₵58
   [x] s3.jpg  Gold-embellished leather slippers, Gye Nyame  GH₵48
@@ -185,12 +185,12 @@ ACCESSORIES
   [x] s26.jpg  Black velvet and leather sandals with gold Adinkra charms  GH₵60
   [x] s27.jpg  Kente-print tote bag, slippers and straw hat set  GH₵58
   [ ] s28.jpg  Ankara drawstring bag  GH₵26
-  [ ] s29.jpg  Leather satchel with kente panel  GH₵85
-  [ ] s30.jpg  Raffia basket bag  GH₵45
-  [ ] s31.jpg  Beaded coin purse  GH₵16
-  [ ] s32.jpg  Ankara wallet  GH₵22
-  [ ] s33.jpg  Kente laptop sleeve  GH₵34
-  [ ] s34.jpg  Beaded phone pouch  GH₵24
+  [x] s29.jpg  Clear crystal waist beads  GH₵85
+  [x] s30.jpg  Gold and red waist beads  GH₵45
+  [x] s31.jpg  White bugle waist beads  GH₵16
+  [x] s32.jpg  White and gold waist beads  GH₵22
+  [x] s33.jpg  Mustard seed waist beads  GH₵34
+  [x] s34.jpg  Yellow waist beads with black and white accents  GH₵24
   [ ] s35.jpg  Mud cloth tote bag  GH₵38
   [ ] s36.jpg  Kente bow tie and pocket square set  GH₵32
   [ ] s37.jpg  Ankara necktie  GH₵20
