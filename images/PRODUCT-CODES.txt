@@ -4,37 +4,37 @@ PRODUCT CODES (photo file name = code + .jpg). [x] = photo uploaded
 JEWELLERY
   [x] j1.jpg  Cowrie shell ring  GH₵100
   [x] j2.jpg  Ankh pendant necklace  GH₵300
-  [x] j3.jpg  Cowrie and silver-tone ring set  GH₵26
+  [x] j3.jpg  Cowrie and silver-tone ring set  GH₵300
   [x] j4.jpg  Mask Beaded necklace with brass pendant  GH₵490
   [x] j5.jpg  Wooden bead necklace with carved figure  GH₵72
-  [x] j6.jpg  Carved mask pendant necklaces  GH₵18
-  [x] j7.jpg  Gold-tone ankh necklace  GH₵44
+  [x] j6.jpg  Carved mask pendant necklaces  GH₵250
+  [x] j7.jpg  Gold-tone ankh necklace  GH₵200
   [x] j8.jpg  Adinkra brass rings  GH₵130
   [x] j9.jpg  Cowrie shell strands  GH₵600
-  [x] j10.jpg  Cowrie and Adinkra drop earrings  GH₵250
+  [x] j10.jpg  Cowrie and Duafe drop earrings  GH₵250
   [x] j11.jpg  Red bead and cowrie long necklace  GH₵200
   [x] j12.jpg  Black bead necklace with carved mask pendant  GH₵520
   [x] j13.jpg  Amber bead necklace with brass mask pendant  GH₵722
   [x] j14.jpg  Black bead and cowrie choker  GH₵320
-  [x] j15.jpg  Cowrie shell collar necklace  GH₵27
-  [x] j16.jpg  Brass Adinkra rings, set of two  GH₵20
-  [x] j17.jpg  Brass crossed-serpent ring  GH₵36
-  [x] j18.jpg  Brass cone-hat ring  GH₵29
-  [x] j19.jpg  Brass Africa map ring  GH₵25
-  [x] j20.jpg  Brass cowrie ring  GH₵23
-  [x] j21.jpg  Brass concentric disc ring  GH₵19
-  [x] j22.jpg  Brass Adinkra symbol ring  GH₵19
-  [x] j23.jpg  Brass Gye Nyame ring  GH₵31
-  [x] j24.jpg  Brass ankh rings, pair  GH₵68
-  [x] j25.jpg  Braided leather and cowrie rings  GH₵35
-  [x] j26.jpg  Brass mask and band rings  GH₵56
-  [x] j27.jpg  Brass Adinkra cross ring  GH₵54
-  [x] j28.jpg  Gold-tone Adinkra ring  GH₵33
-  [x] j29.jpg  Brass spiral heart ring  GH₵39
-  [x] j30.jpg  Brass open heart ring  GH₵41
-  [x] j31.jpg  Brass Adinkra scroll ring  GH₵37
-  [x] j32.jpg  Brass Africa-shaped face pendant on cord  GH₵17
-  [ ] j33.jpg  Leather cord anklet  GH₵16
+  [x] j15.jpg  Cowrie shell collar necklace  GH₵180
+  [x] j16.jpg  Brass Duafe rings, set of two  GH₵400
+  [x] j17.jpg  Brass Akofena ring  GH₵150
+  [x] j18.jpg  Brass Sepow ring  GH₵220
+  [x] j19.jpg  Brass Africa map ring  GH₵200
+  [x] j20.jpg  Brass cowrie ring  GH₵200
+  [x] j21.jpg  Brass Adinkrahene ring  GH₵150
+  [x] j22.jpg  Brass Biribi Wo Soro ring  GH₵150
+  [x] j23.jpg  Brass Gye Nyame ring  GH₵210
+  [x] j24.jpg  Brass ankh rings, pair  GH₵150
+  [x] j25.jpg  Braided leather and cowrie rings  GH₵50
+  [x] j26.jpg  Brass mask rings  GH₵56
+  [x] j27.jpg  Brass Adinkra Agyinduwura ring  GH₵200
+  [x] j28.jpg  Gold-tone Odo Nyera Fie Kwan ring  GH₵200
+  [x] j29.jpg  Brass Sankofa Dua ring  GH₵210
+  [x] j30.jpg  Brass Akoma ring  GH₵200
+  [x] j31.jpg  Brass Dwennimmeh ring  GH₵150
+  [x] j32.jpg  Brass Africa-shaped face pendant on cord  GH₵300
+  [x] j33.jpg  Cowrie shell necklace with wooden beads  GH₵16
   [ ] j34.jpg  Shell bead necklace  GH₵34
   [ ] j35.jpg  Beaded hair clips, set of 4  GH₵15
   [ ] j36.jpg  Maasai beaded belt  GH₵62
@@ -83,12 +83,12 @@ FABRICS
   [x] f27.jpg  Men's T-shirt with African print panel, navy  GH₵90
   [x] f28.jpg  Mud cloth poncho, brown and cream  GH₵110
   [x] f29.jpg  Mud cloth poncho, cream and mustard  GH₵27
-  [ ] f30.jpg  Ankara face-cloth set  GH₵16
-  [ ] f31.jpg  Indigo scarf  GH₵29
-  [ ] f32.jpg  Kente strip bookmark set  GH₵10
-  [ ] f33.jpg  Mud cloth tote bag  GH₵38
-  [ ] f34.jpg  Ankara print shirt  GH₵49
-  [ ] f35.jpg  Kente print dress  GH₵78
+  [x] f30.jpg  Two-tone woven poncho top, grey and brown  GH₵16
+  [x] f31.jpg  Green striped woven kaftan with beaded neckline  GH₵29
+  [x] f32.jpg  Grey and purple striped woven kaftan with beaded neckline  GH₵10
+  [x] f33.jpg  Brown and gold embroidered smock and trousers set  GH₵38
+  [x] f34.jpg  Pink striped embroidered smock, trousers and cap set  GH₵49
+  [x] f35.jpg  Blue and cream striped smock  GH₵78
   [ ] f36.jpg  Ankara jumpsuit  GH₵72
   [ ] f37.jpg  Adire scarf  GH₵31
   [ ] f38.jpg  Kente clutch bag  GH₵36
@@ -106,7 +106,7 @@ FABRICS
   [ ] f50.jpg  Mud cloth fabric, 2 yards  GH₵52
 
 ARTEFACTS
-  [ ] a1.jpg  Carved wooden stool  GH₵185
+  [x] a1.jpg  Handcrafted coconut shell cup with handle  GH₵185
   [ ] a2.jpg  Hand-woven storage basket  GH₵64
   [ ] a3.jpg  Raffia wall plate  GH₵42
   [ ] a4.jpg  Carved wooden mask  GH₵140
@@ -181,9 +181,9 @@ ACCESSORIES
   [x] s22.jpg  Kente-trim straw hat, jute tote and slippers set  GH₵22
   [x] s23.jpg  Swallow-print straw hat and jute tote set  GH₵35
   [x] s24.jpg  Ankara handbag with wooden handle and matching hand fan  GH₵28
-  [ ] s25.jpg  Straw sun visor  GH₵18
-  [ ] s26.jpg  Beaded crossbody bag  GH₵60
-  [ ] s27.jpg  Kente print backpack  GH₵58
+  [x] s25.jpg  Royal blue velvet and leather sandals with gold Adinkra charms  GH₵18
+  [x] s26.jpg  Black velvet and leather sandals with gold Adinkra charms  GH₵60
+  [x] s27.jpg  Kente-print tote bag, slippers and straw hat set  GH₵58
   [ ] s28.jpg  Ankara drawstring bag  GH₵26
   [ ] s29.jpg  Leather satchel with kente panel  GH₵85
   [ ] s30.jpg  Raffia basket bag  GH₵45
