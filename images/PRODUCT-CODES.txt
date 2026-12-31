@@ -116,8 +116,8 @@ AFRICAN ARTEFACTS
   [x] a8.jpg  Hand-carved painted mini djembe drum  GH₵150
   [x] a9.jpg  Carved wooden figures with beaded headpieces  GH₵28
   [x] a10.jpg  Painted gourd rattles with rope handles  GH₵55
-  [ ] a11.jpg  Ebony elephant carving  GH₵95
-  [ ] a12.jpg  Maasai shield wall decor  GH₵120
+  [x] a11.jpg  Wooden balafon (xylophone)  GH₵95
+  [x] a12.jpg  Carved wooden bowl on tripod stand  GH₵120
   [ ] a13.jpg  Calabash serving bowl  GH₵40
   [ ] a14.jpg  Bolga market basket  GH₵46
   [ ] a15.jpg  Zulu wire basket  GH₵58
@@ -191,8 +191,8 @@ ACCESSORIES & FOOTWEAR
   [x] s32.jpg  White and gold waist beads  GH₵22
   [x] s33.jpg  Mustard seed waist beads  GH₵34
   [x] s34.jpg  Yellow waist beads with black and white accents  GH₵24
-  [ ] s35.jpg  Mud cloth tote bag  GH₵38
-  [ ] s36.jpg  Kente bow tie and pocket square set  GH₵32
+  [x] s35.jpg  Woven raffia basket bag with wax print lining  GH₵38
+  [x] s36.jpg  Woven raffia shoulder bag with black wax print lining  GH₵32
   [ ] s37.jpg  Ankara necktie  GH₵20
   [ ] s38.jpg  Beaded bracelet watch strap  GH₵26
   [ ] s39.jpg  Kente suspenders  GH₵30
