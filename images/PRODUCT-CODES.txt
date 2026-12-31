@@ -113,8 +113,8 @@ AFRICAN ARTEFACTS
   [x] a5.jpg  Carved wooden Ashanti stool, golden finish  GH₵48
   [x] a6.jpg  Ashanti wooden stool with Gye Nyame carving  GH₵130
   [x] a7.jpg  Akuaba fertility doll on stone base  GH₵35
-  [ ] a8.jpg  Djembe drum  GH₵150
-  [ ] a9.jpg  Kalimba thumb piano  GH₵28
+  [x] a8.jpg  Hand-carved painted mini djembe drum  GH₵150
+  [x] a9.jpg  Carved wooden figures with beaded headpieces  GH₵28
   [ ] a10.jpg  Wooden giraffe pair  GH₵55
   [ ] a11.jpg  Ebony elephant carving  GH₵95
   [ ] a12.jpg  Maasai shield wall decor  GH₵120
