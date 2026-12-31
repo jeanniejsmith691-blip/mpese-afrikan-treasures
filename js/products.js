@@ -122,7 +122,7 @@ window.PRODUCTS = [
   {"id":"a10","cat":"artefacts","name":"Painted gourd rattles with rope handles","price":55,"pat":"waves","c":["#b8893a","#e9d29a","#6b4a17"]},
   {"id":"a11","cat":"artefacts","name":"Wooden balafon (xylophone)","price":95,"pat":"weave","c":["#1c4d8c","#e8a23a","#f5efe3"]},
   {"id":"a12","cat":"artefacts","name":"Carved wooden bowl on tripod stand","price":120,"pat":"diamonds","c":["#4a2e1c","#8a5a2b","#d9b98a"]},
-  {"id":"a13","cat":"artefacts","name":"Calabash serving bowl","price":40,"pat":"waves","c":["#b5532f","#e6c48f","#2a211b"]},
+  {"id":"a13","cat":"artefacts","name":"Carved ebony stool with entwined human figures","price":40,"pat":"waves","c":["#b5532f","#e6c48f","#2a211b"]},
   {"id":"a14","cat":"artefacts","name":"Bolga market basket","price":46,"pat":"weave","c":["#2a211b","#efe6d6","#8a6a45"]},
   {"id":"a15","cat":"artefacts","name":"Zulu wire basket","price":58,"pat":"diamonds","c":["#b8893a","#e9d29a","#6b4a17"]},
   {"id":"a16","cat":"artefacts","name":"Ethiopian coffee set","price":88,"pat":"waves","c":["#1c4d8c","#e8a23a","#f5efe3"]},

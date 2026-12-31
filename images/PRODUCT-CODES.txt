@@ -118,7 +118,7 @@ AFRICAN ARTEFACTS
   [x] a10.jpg  Painted gourd rattles with rope handles  GH₵55
   [x] a11.jpg  Wooden balafon (xylophone)  GH₵95
   [x] a12.jpg  Carved wooden bowl on tripod stand  GH₵120
-  [ ] a13.jpg  Calabash serving bowl  GH₵40
+  [x] a13.jpg  Carved ebony stool with entwined human figures  GH₵40
   [ ] a14.jpg  Bolga market basket  GH₵46
   [ ] a15.jpg  Zulu wire basket  GH₵58
   [ ] a16.jpg  Ethiopian coffee set  GH₵88
